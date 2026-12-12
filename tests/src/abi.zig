@@ -33,3 +33,9 @@ pub fn assertEnum(comptime CInt: type, comptime ZigEnum: type, comptime values: 
         if (!@hasField(@TypeOf(values), name)) @compileError("not compared: " ++ name);
     }
 }
+
+pub fn assertEqual(comptime expected: anytype, comptime actual: anytype) void {
+    if (expected != actual) {
+        @compileError(std.fmt.comptimePrint("expected {any}, found {any}", .{ expected, actual }));
+    }
+}
