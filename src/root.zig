@@ -132,3 +132,16 @@ pub const AudioUnitProcessMultipleProc = au_component.AudioUnitProcessMultiplePr
 pub const AudioUnitGetParameterProc = au_component.AudioUnitGetParameterProc;
 pub const AudioUnitSetParameterProc = au_component.AudioUnitSetParameterProc;
 pub const AudioUnitRenderProc = au_component.AudioUnitRenderProc;
+
+const audio_unit_properties = @import("audio_unit_properties.zig");
+pub const AudioUnitConnection = audio_unit_properties.AudioUnitConnection;
+pub const AUChannelInfo = audio_unit_properties.AUChannelInfo;
+pub const AudioUnitExternalBuffer = audio_unit_properties.AudioUnitExternalBuffer;
+pub const AURenderCallbackStruct = audio_unit_properties.AURenderCallbackStruct;
+pub const AUPreset = audio_unit_properties.AUPreset;
+pub const render_quality = audio_unit_properties.render_quality;
+pub const number_of_response_frequencies = audio_unit_properties.number_of_response_frequencies;
+pub const AudioUnitFrequencyResponseBin = audio_unit_properties.AudioUnitFrequencyResponseBin;
+pub const AUDependentParameter = audio_unit_properties.AUDependentParameter;
+pub const AudioUnitCocoaViewInfo = audio_unit_properties.AudioUnitCocoaViewInfo;
+pub const AUHostVersionIdentifier = audio_unit_properties.AUHostVersionIdentifier;
