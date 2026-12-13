@@ -34,6 +34,7 @@ comptime {
     abi.assertEqual(c.kNumberOfResponseFrequencies, au.number_of_response_frequencies);
 
     abi.assertCompatible(c.AudioUnitFrequencyResponseBin, au.AudioUnitFrequencyResponseBin);
+    abi.assertCompatible(c.HostCallbackInfo, au.HostCallbackInfo);
     abi.assertCompatible(c.AUDependentParameter, au.AUDependentParameter);
     abi.assertCompatible(c.AudioUnitCocoaViewInfo, au.AudioUnitCocoaViewInfo);
     abi.assertCompatible(c.AUHostVersionIdentifier, au.AUHostVersionIdentifier);

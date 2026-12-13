@@ -1,3 +1,5 @@
+const OSStatus = @import("mac_types.zig").OSStatus;
+const Boolean = @import("mac_types.zig").Boolean;
 const CFStringRef = @import("core_foundation.zig").CFStringRef;
 const CFURLRef = @import("core_foundation.zig").CFURLRef;
 const AudioUnit = @import("au_component.zig").AudioUnit;
@@ -60,6 +62,45 @@ pub const number_of_response_frequencies = 1024;
 pub const AudioUnitFrequencyResponseBin = extern struct {
     frequency: f64,
     magnitude: f64,
+};
+
+pub const HostCallbackInfo = extern struct {
+    host_user_data: ?*anyopaque,
+
+    beat_and_tempo_proc: ?*const fn (
+        in_host_user_data: ?*anyopaque,
+        out_current_beat: ?*f64,
+        out_current_tempo: ?*f64,
+    ) callconv(.c) OSStatus,
+
+    musical_time_location_proc: ?*const fn (
+        in_host_user_data: ?*anyopaque,
+        out_delta_sample_offset_to_next_beat: ?*u32,
+        out_time_sig_numerator: ?*f32,
+        out_time_sig_denominator: ?*u32,
+        out_current_measure_down_beat: ?*f64,
+    ) callconv(.c) OSStatus,
+
+    transport_state_proc: ?*const fn (
+        in_host_user_data: ?*anyopaque,
+        out_is_playing: ?*Boolean,
+        out_transport_state_changed: ?*Boolean,
+        out_current_sample_in_time_line: ?*f64,
+        out_is_cycling: ?*Boolean,
+        out_cycle_start_beat: ?*f64,
+        out_cycle_end_beat: ?*f64,
+    ) callconv(.c) OSStatus,
+
+    transport_state_proc2: ?*const fn (
+        in_host_user_data: ?*anyopaque,
+        out_is_playing: ?*Boolean,
+        out_is_recording: ?*Boolean,
+        out_transport_state_changed: ?*Boolean,
+        out_current_sample_in_time_line: ?*f64,
+        out_is_cycling: ?*Boolean,
+        out_cycle_start_beat: ?*f64,
+        out_cycle_end_beat: ?*f64,
+    ) callconv(.c) OSStatus,
 };
 
 pub const AUDependentParameter = extern struct {

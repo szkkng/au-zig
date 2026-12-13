@@ -157,6 +157,7 @@ pub const AUPreset = audio_unit_properties.AUPreset;
 pub const render_quality = audio_unit_properties.render_quality;
 pub const number_of_response_frequencies = audio_unit_properties.number_of_response_frequencies;
 pub const AudioUnitFrequencyResponseBin = audio_unit_properties.AudioUnitFrequencyResponseBin;
+pub const HostCallbackInfo = audio_unit_properties.HostCallbackInfo;
 pub const AUDependentParameter = audio_unit_properties.AUDependentParameter;
 pub const AudioUnitCocoaViewInfo = audio_unit_properties.AudioUnitCocoaViewInfo;
 pub const AUHostVersionIdentifier = audio_unit_properties.AUHostVersionIdentifier;
