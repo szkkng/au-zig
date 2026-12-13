@@ -42,7 +42,7 @@ pub fn assertEnum(comptime CInt: type, comptime ZigEnum: type, comptime values: 
         }
     }
 
-    for (std.meta.fieldNames(ZigEnum)) |name| {
+    for (std.meta.fieldNames(ZigEnum) ++ std.meta.declarations(ZigEnum)) |name| {
         if (!@hasField(@TypeOf(values), name)) @compileError("not compared: " ++ name);
     }
 }
