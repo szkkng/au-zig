@@ -80,4 +80,37 @@ comptime {
 
     abi.assertCompatible(c.AudioStreamBasicDescription, au.AudioStreamBasicDescription);
     abi.assertCompatible(c.AudioStreamPacketDescription, au.AudioStreamPacketDescription);
+
+    abi.assertEnum(c.SMPTETimeType, au.SMPTETimeType, .{
+        .@"24" = c.kSMPTETimeType24,
+        .@"25" = c.kSMPTETimeType25,
+        .@"30_drop" = c.kSMPTETimeType30Drop,
+        .@"30" = c.kSMPTETimeType30,
+        .@"2997" = c.kSMPTETimeType2997,
+        .@"2997_drop" = c.kSMPTETimeType2997Drop,
+        .@"60" = c.kSMPTETimeType60,
+        .@"5994" = c.kSMPTETimeType5994,
+        .@"60_drop" = c.kSMPTETimeType60Drop,
+        .@"5994_drop" = c.kSMPTETimeType5994Drop,
+        .@"50" = c.kSMPTETimeType50,
+        .@"2398" = c.kSMPTETimeType2398,
+    });
+
+    abi.assertCompatible(c.SMPTETimeFlags, au.SMPTETimeFlags);
+    abi.assertEqual(c.kSMPTETimeUnknown, @backingInt(au.SMPTETimeFlags.unknown));
+    abi.assertEqual(c.kSMPTETimeValid, @backingInt(au.SMPTETimeFlags{ .valid = true }));
+    abi.assertEqual(c.kSMPTETimeRunning, @backingInt(au.SMPTETimeFlags{ .running = true }));
+
+    abi.assertCompatible(c.SMPTETime, au.SMPTETime);
+
+    abi.assertCompatible(c.AudioTimeStampFlags, au.AudioTimeStampFlags);
+    abi.assertEqual(c.kAudioTimeStampNothingValid, @backingInt(au.AudioTimeStampFlags.nothing_valid));
+    abi.assertEqual(c.kAudioTimeStampSampleTimeValid, @backingInt(au.AudioTimeStampFlags{ .sample_time_valid = true }));
+    abi.assertEqual(c.kAudioTimeStampHostTimeValid, @backingInt(au.AudioTimeStampFlags{ .host_time_valid = true }));
+    abi.assertEqual(c.kAudioTimeStampRateScalarValid, @backingInt(au.AudioTimeStampFlags{ .rate_scalar_valid = true }));
+    abi.assertEqual(c.kAudioTimeStampWordClockTimeValid, @backingInt(au.AudioTimeStampFlags{ .word_clock_time_valid = true }));
+    abi.assertEqual(c.kAudioTimeStampSMPTETimeValid, @backingInt(au.AudioTimeStampFlags{ .smpte_time_valid = true }));
+    abi.assertEqual(c.kAudioTimeStampSampleHostTimeValid, @backingInt(au.AudioTimeStampFlags.sample_host_time_valid));
+
+    abi.assertCompatible(c.AudioTimeStamp, au.AudioTimeStamp);
 }

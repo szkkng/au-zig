@@ -96,3 +96,61 @@ pub const AudioStreamPacketDescription = extern struct {
     variable_frames_in_packet: u32,
     data_byte_size: u32,
 };
+
+pub const SMPTETimeType = enum(u32) {
+    @"24" = 0,
+    @"25" = 1,
+    @"30_drop" = 2,
+    @"30" = 3,
+    @"2997" = 4,
+    @"2997_drop" = 5,
+    @"60" = 6,
+    @"5994" = 7,
+    @"60_drop" = 8,
+    @"5994_drop" = 9,
+    @"50" = 10,
+    @"2398" = 11,
+    _,
+};
+
+pub const SMPTETimeFlags = bitpack struct(u32) {
+    valid: bool = false,
+    running: bool = false,
+    _: u30 = 0,
+
+    pub const unknown: @This() = .{};
+};
+
+pub const SMPTETime = extern struct {
+    subframes: i16,
+    subframe_divisor: i16,
+    counter: u32,
+    type: SMPTETimeType,
+    flags: SMPTETimeFlags,
+    hours: i16,
+    minutes: i16,
+    seconds: i16,
+    frames: i16,
+};
+
+pub const AudioTimeStampFlags = bitpack struct(u32) {
+    sample_time_valid: bool = false,
+    host_time_valid: bool = false,
+    rate_scalar_valid: bool = false,
+    word_clock_time_valid: bool = false,
+    smpte_time_valid: bool = false,
+    _: u27 = 0,
+
+    pub const nothing_valid: @This() = .{};
+    pub const sample_host_time_valid: @This() = .{ .sample_time_valid = true, .host_time_valid = true };
+};
+
+pub const AudioTimeStamp = extern struct {
+    sample_time: f64,
+    host_time: u64,
+    rate_scalar: f64,
+    word_clock_time: u64,
+    smpte_time: SMPTETime,
+    flags: AudioTimeStampFlags,
+    reserved: u32,
+};
