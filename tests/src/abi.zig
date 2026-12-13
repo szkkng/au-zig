@@ -82,6 +82,7 @@ pub fn assertCompatible(comptime CType: type, comptime ZigType: type) void {
             },
             else => incompatible(CType, ZigType),
         },
+        .void => if (CType != void) incompatible(CType, ZigType),
         else => incompatible(CType, ZigType),
     }
 }
