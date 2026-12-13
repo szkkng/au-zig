@@ -15,3 +15,7 @@ pub const CFRunLoopRef = core_foundation.CFRunLoopRef;
 const core_audio_base_types = @import("core_audio_base_types.zig");
 pub const AudioBuffer = core_audio_base_types.AudioBuffer;
 pub const AudioBufferList = core_audio_base_types.AudioBufferList;
+pub const AudioFormatID = core_audio_base_types.AudioFormatID;
+pub const AudioFormatFlags = core_audio_base_types.AudioFormatFlags;
+pub const AudioStreamBasicDescription = core_audio_base_types.AudioStreamBasicDescription;
+pub const AudioStreamPacketDescription = core_audio_base_types.AudioStreamPacketDescription;

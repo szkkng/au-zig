@@ -12,6 +12,10 @@ pub fn assertCompatible(comptime CType: type, comptime ZigType: type) void {
             .int => |c| if (c.signedness != zig.signedness or c.bits != zig.bits) incompatible(CType, ZigType),
             else => incompatible(CType, ZigType),
         },
+        .float => |zig| switch (@typeInfo(CType)) {
+            .float => |c| if (c.bits != zig.bits) incompatible(CType, ZigType),
+            else => incompatible(CType, ZigType),
+        },
         .pointer => |zig| switch (@typeInfo(CType)) {
             .pointer => |c| {
                 if (c.attrs.@"const" != zig.attrs.@"const") incompatible(CType, ZigType);
@@ -48,6 +52,7 @@ pub fn assertCompatible(comptime CType: type, comptime ZigType: type) void {
                     assertCompatible(@FieldType(CType, c_name), @FieldType(ZigType, zig_name));
                 }
             },
+            .int => assertCompatible(CType, zig.backing_integer orelse incompatible(CType, ZigType)),
             else => incompatible(CType, ZigType),
         },
         else => incompatible(CType, ZigType),
