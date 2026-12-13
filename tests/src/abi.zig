@@ -1,6 +1,8 @@
 const std = @import("std");
 
 pub fn assertCompatible(comptime CType: type, comptime ZigType: type) void {
+    if (@typeInfo(CType) == .optional) return assertCompatible(@typeInfo(CType).optional.child, ZigType);
+
     switch (@typeInfo(ZigType)) {
         .@"enum" => |zig| {
             if (zig.mode != .nonexhaustive) incompatible(CType, ZigType);
@@ -9,6 +11,17 @@ pub fn assertCompatible(comptime CType: type, comptime ZigType: type) void {
         .int => |zig| switch (@typeInfo(CType)) {
             .int => |c| if (c.signedness != zig.signedness or c.bits != zig.bits) incompatible(CType, ZigType),
             else => incompatible(CType, ZigType),
+        },
+        .pointer => |zig| switch (@typeInfo(CType)) {
+            .pointer => |c| {
+                if (c.attrs.@"const" != zig.attrs.@"const") incompatible(CType, ZigType);
+                assertCompatible(c.child, zig.child);
+            },
+            else => incompatible(CType, ZigType),
+        },
+        .@"opaque" => {
+            if (@typeInfo(CType) != .@"opaque") incompatible(CType, ZigType);
+            if ((CType == anyopaque) != (ZigType == anyopaque)) incompatible(CType, ZigType);
         },
         else => incompatible(CType, ZigType),
     }

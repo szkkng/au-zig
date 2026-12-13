@@ -4,3 +4,10 @@ pub const FourCharCode = mac_types.FourCharCode;
 pub const OSType = mac_types.OSType;
 pub const fourCharCode = mac_types.fourCharCode;
 pub const Boolean = mac_types.Boolean;
+
+const core_foundation = @import("core_foundation.zig");
+pub const CFStringRef = core_foundation.CFStringRef;
+pub const CFArrayRef = core_foundation.CFArrayRef;
+pub const CFDictionaryRef = core_foundation.CFDictionaryRef;
+pub const CFURLRef = core_foundation.CFURLRef;
+pub const CFRunLoopRef = core_foundation.CFRunLoopRef;
