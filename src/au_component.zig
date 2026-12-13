@@ -87,29 +87,146 @@ pub const AudioUnitProperty = extern struct {
     element: AudioUnitElement,
 };
 
-pub const AURenderCallback = *const fn (in_ref_con: ?*anyopaque, io_action_flags: *AudioUnitRenderActionFlags, in_time_stamp: *const AudioTimeStamp, in_bus_number: u32, in_number_frames: u32, io_data: ?*AudioBufferList) callconv(.c) OSStatus;
+pub const AURenderCallback = *const fn (
+    in_ref_con: ?*anyopaque,
+    io_action_flags: *AudioUnitRenderActionFlags,
+    in_time_stamp: *const AudioTimeStamp,
+    in_bus_number: u32,
+    in_number_frames: u32,
+    io_data: ?*AudioBufferList,
+) callconv(.c) OSStatus;
 
-pub const AudioUnitPropertyListenerProc = *const fn (in_ref_con: ?*anyopaque, in_unit: AudioUnit, in_id: AudioUnitPropertyID, in_scope: AudioUnitScope, in_element: AudioUnitElement) callconv(.c) void;
+pub const AudioUnitPropertyListenerProc = *const fn (
+    in_ref_con: ?*anyopaque,
+    in_unit: AudioUnit,
+    in_id: AudioUnitPropertyID,
+    in_scope: AudioUnitScope,
+    in_element: AudioUnitElement,
+) callconv(.c) void;
 
-pub const AUInputSamplesInOutputCallback = *const fn (in_ref_con: ?*anyopaque, in_output_time_stamp: *const AudioTimeStamp, in_input_sample: f64, in_number_input_samples: f64) callconv(.c) void;
+pub const AUInputSamplesInOutputCallback = *const fn (
+    in_ref_con: ?*anyopaque,
+    in_output_time_stamp: *const AudioTimeStamp,
+    in_input_sample: f64,
+    in_number_input_samples: f64,
+) callconv(.c) void;
 
 pub extern fn AudioUnitInitialize(in_unit: AudioUnit) OSStatus;
+
 pub extern fn AudioUnitUninitialize(in_unit: AudioUnit) OSStatus;
-pub extern fn AudioUnitGetPropertyInfo(in_unit: AudioUnit, in_id: AudioUnitPropertyID, in_scope: AudioUnitScope, in_element: AudioUnitElement, out_data_size: ?*u32, out_writable: ?*Boolean) OSStatus;
-pub extern fn AudioUnitGetProperty(in_unit: AudioUnit, in_id: AudioUnitPropertyID, in_scope: AudioUnitScope, in_element: AudioUnitElement, out_data: *anyopaque, io_data_size: *u32) OSStatus;
-pub extern fn AudioUnitSetProperty(in_unit: AudioUnit, in_id: AudioUnitPropertyID, in_scope: AudioUnitScope, in_element: AudioUnitElement, in_data: ?*const anyopaque, in_data_size: u32) OSStatus;
-pub extern fn AudioUnitAddPropertyListener(in_unit: AudioUnit, in_id: AudioUnitPropertyID, in_proc: AudioUnitPropertyListenerProc, in_proc_user_data: ?*anyopaque) OSStatus;
-pub extern fn AudioUnitRemovePropertyListenerWithUserData(in_unit: AudioUnit, in_id: AudioUnitPropertyID, in_proc: AudioUnitPropertyListenerProc, in_proc_user_data: ?*anyopaque) OSStatus;
-pub extern fn AudioUnitAddRenderNotify(in_unit: AudioUnit, in_proc: AURenderCallback, in_proc_user_data: ?*anyopaque) OSStatus;
-pub extern fn AudioUnitRemoveRenderNotify(in_unit: AudioUnit, in_proc: AURenderCallback, in_proc_user_data: ?*anyopaque) OSStatus;
-pub extern fn AudioUnitGetParameter(in_unit: AudioUnit, in_id: AudioUnitParameterID, in_scope: AudioUnitScope, in_element: AudioUnitElement, out_value: *AudioUnitParameterValue) OSStatus;
-pub extern fn AudioUnitSetParameter(in_unit: AudioUnit, in_id: AudioUnitParameterID, in_scope: AudioUnitScope, in_element: AudioUnitElement, in_value: AudioUnitParameterValue, in_buffer_offset_in_frames: u32) OSStatus;
-pub extern fn AudioUnitScheduleParameters(in_unit: AudioUnit, in_parameter_event: [*]const AudioUnitParameterEvent, in_num_param_events: u32) OSStatus;
-pub extern fn AudioUnitRender(in_unit: AudioUnit, io_action_flags: ?*AudioUnitRenderActionFlags, in_time_stamp: *const AudioTimeStamp, in_output_bus_number: u32, in_number_frames: u32, io_data: *AudioBufferList) OSStatus;
-pub extern fn AudioUnitProcess(in_unit: AudioUnit, io_action_flags: ?*AudioUnitRenderActionFlags, in_time_stamp: *const AudioTimeStamp, in_number_frames: u32, io_data: *AudioBufferList) OSStatus;
-pub extern fn AudioUnitProcessMultiple(in_unit: AudioUnit, io_action_flags: ?*AudioUnitRenderActionFlags, in_time_stamp: *const AudioTimeStamp, in_number_frames: u32, in_number_input_buffer_lists: u32, in_input_buffer_lists: [*]*const AudioBufferList, in_number_output_buffer_lists: u32, io_output_buffer_lists: [*]*AudioBufferList) OSStatus;
-pub extern fn AudioUnitReset(in_unit: AudioUnit, in_scope: AudioUnitScope, in_element: AudioUnitElement) OSStatus;
+
+pub extern fn AudioUnitGetPropertyInfo(
+    in_unit: AudioUnit,
+    in_id: AudioUnitPropertyID,
+    in_scope: AudioUnitScope,
+    in_element: AudioUnitElement,
+    out_data_size: ?*u32,
+    out_writable: ?*Boolean,
+) OSStatus;
+
+pub extern fn AudioUnitGetProperty(
+    in_unit: AudioUnit,
+    in_id: AudioUnitPropertyID,
+    in_scope: AudioUnitScope,
+    in_element: AudioUnitElement,
+    out_data: *anyopaque,
+    io_data_size: *u32,
+) OSStatus;
+
+pub extern fn AudioUnitSetProperty(
+    in_unit: AudioUnit,
+    in_id: AudioUnitPropertyID,
+    in_scope: AudioUnitScope,
+    in_element: AudioUnitElement,
+    in_data: ?*const anyopaque,
+    in_data_size: u32,
+) OSStatus;
+
+pub extern fn AudioUnitAddPropertyListener(
+    in_unit: AudioUnit,
+    in_id: AudioUnitPropertyID,
+    in_proc: AudioUnitPropertyListenerProc,
+    in_proc_user_data: ?*anyopaque,
+) OSStatus;
+
+pub extern fn AudioUnitRemovePropertyListenerWithUserData(
+    in_unit: AudioUnit,
+    in_id: AudioUnitPropertyID,
+    in_proc: AudioUnitPropertyListenerProc,
+    in_proc_user_data: ?*anyopaque,
+) OSStatus;
+
+pub extern fn AudioUnitAddRenderNotify(
+    in_unit: AudioUnit,
+    in_proc: AURenderCallback,
+    in_proc_user_data: ?*anyopaque,
+) OSStatus;
+
+pub extern fn AudioUnitRemoveRenderNotify(
+    in_unit: AudioUnit,
+    in_proc: AURenderCallback,
+    in_proc_user_data: ?*anyopaque,
+) OSStatus;
+
+pub extern fn AudioUnitGetParameter(
+    in_unit: AudioUnit,
+    in_id: AudioUnitParameterID,
+    in_scope: AudioUnitScope,
+    in_element: AudioUnitElement,
+    out_value: *AudioUnitParameterValue,
+) OSStatus;
+
+pub extern fn AudioUnitSetParameter(
+    in_unit: AudioUnit,
+    in_id: AudioUnitParameterID,
+    in_scope: AudioUnitScope,
+    in_element: AudioUnitElement,
+    in_value: AudioUnitParameterValue,
+    in_buffer_offset_in_frames: u32,
+) OSStatus;
+
+pub extern fn AudioUnitScheduleParameters(
+    in_unit: AudioUnit,
+    in_parameter_event: [*]const AudioUnitParameterEvent,
+    in_num_param_events: u32,
+) OSStatus;
+
+pub extern fn AudioUnitRender(
+    in_unit: AudioUnit,
+    io_action_flags: ?*AudioUnitRenderActionFlags,
+    in_time_stamp: *const AudioTimeStamp,
+    in_output_bus_number: u32,
+    in_number_frames: u32,
+    io_data: *AudioBufferList,
+) OSStatus;
+
+pub extern fn AudioUnitProcess(
+    in_unit: AudioUnit,
+    io_action_flags: ?*AudioUnitRenderActionFlags,
+    in_time_stamp: *const AudioTimeStamp,
+    in_number_frames: u32,
+    io_data: *AudioBufferList,
+) OSStatus;
+
+pub extern fn AudioUnitProcessMultiple(
+    in_unit: AudioUnit,
+    io_action_flags: ?*AudioUnitRenderActionFlags,
+    in_time_stamp: *const AudioTimeStamp,
+    in_number_frames: u32,
+    in_number_input_buffer_lists: u32,
+    in_input_buffer_lists: [*]*const AudioBufferList,
+    in_number_output_buffer_lists: u32,
+    io_output_buffer_lists: [*]*AudioBufferList,
+) OSStatus;
+
+pub extern fn AudioUnitReset(
+    in_unit: AudioUnit,
+    in_scope: AudioUnitScope,
+    in_element: AudioUnitElement,
+) OSStatus;
+
 pub extern fn AudioUnitExtensionSetComponentList(extension_identifier: CFStringRef, audio_component_info: ?CFArrayRef) OSStatus;
+
 pub extern fn AudioUnitExtensionCopyComponentList(extension_identifier: CFStringRef) ?CFArrayRef;
 
 pub const audio_unit_range: i16 = 0x0000;
@@ -136,34 +253,131 @@ pub const AudioUnitInitializeProc = *const fn (self: *anyopaque) callconv(.c) OS
 
 pub const AudioUnitUninitializeProc = *const fn (self: *anyopaque) callconv(.c) OSStatus;
 
-pub const AudioUnitGetPropertyInfoProc = *const fn (self: *anyopaque, prop: AudioUnitPropertyID, scope: AudioUnitScope, elem: AudioUnitElement, out_data_size: ?*u32, out_writable: ?*Boolean) callconv(.c) OSStatus;
+pub const AudioUnitGetPropertyInfoProc = *const fn (
+    self: *anyopaque,
+    prop: AudioUnitPropertyID,
+    scope: AudioUnitScope,
+    elem: AudioUnitElement,
+    out_data_size: ?*u32,
+    out_writable: ?*Boolean,
+) callconv(.c) OSStatus;
 
-pub const AudioUnitGetPropertyProc = *const fn (self: *anyopaque, in_id: AudioUnitPropertyID, in_scope: AudioUnitScope, in_element: AudioUnitElement, out_data: ?*anyopaque, io_data_size: ?*u32) callconv(.c) OSStatus;
+pub const AudioUnitGetPropertyProc = *const fn (
+    self: *anyopaque,
+    in_id: AudioUnitPropertyID,
+    in_scope: AudioUnitScope,
+    in_element: AudioUnitElement,
+    out_data: ?*anyopaque,
+    io_data_size: ?*u32,
+) callconv(.c) OSStatus;
 
-pub const AudioUnitSetPropertyProc = *const fn (self: *anyopaque, in_id: AudioUnitPropertyID, in_scope: AudioUnitScope, in_element: AudioUnitElement, in_data: ?*const anyopaque, in_data_size: u32) callconv(.c) OSStatus;
+pub const AudioUnitSetPropertyProc = *const fn (
+    self: *anyopaque,
+    in_id: AudioUnitPropertyID,
+    in_scope: AudioUnitScope,
+    in_element: AudioUnitElement,
+    in_data: ?*const anyopaque,
+    in_data_size: u32,
+) callconv(.c) OSStatus;
 
-pub const AudioUnitAddPropertyListenerProc = *const fn (self: *anyopaque, prop: AudioUnitPropertyID, proc: ?AudioUnitPropertyListenerProc, user_data: ?*anyopaque) callconv(.c) OSStatus;
+pub const AudioUnitAddPropertyListenerProc = *const fn (
+    self: *anyopaque,
+    prop: AudioUnitPropertyID,
+    proc: ?AudioUnitPropertyListenerProc,
+    user_data: ?*anyopaque,
+) callconv(.c) OSStatus;
 
-pub const AudioUnitRemovePropertyListenerProc = *const fn (self: *anyopaque, prop: AudioUnitPropertyID, proc: ?AudioUnitPropertyListenerProc) callconv(.c) OSStatus;
+pub const AudioUnitRemovePropertyListenerProc = *const fn (
+    self: *anyopaque,
+    prop: AudioUnitPropertyID,
+    proc: ?AudioUnitPropertyListenerProc,
+) callconv(.c) OSStatus;
 
-pub const AudioUnitRemovePropertyListenerWithUserDataProc = *const fn (self: *anyopaque, prop: AudioUnitPropertyID, proc: ?AudioUnitPropertyListenerProc, user_data: ?*anyopaque) callconv(.c) OSStatus;
+pub const AudioUnitRemovePropertyListenerWithUserDataProc = *const fn (
+    self: *anyopaque,
+    prop: AudioUnitPropertyID,
+    proc: ?AudioUnitPropertyListenerProc,
+    user_data: ?*anyopaque,
+) callconv(.c) OSStatus;
 
-pub const AudioUnitAddRenderNotifyProc = *const fn (self: *anyopaque, proc: ?AURenderCallback, user_data: ?*anyopaque) callconv(.c) OSStatus;
+pub const AudioUnitAddRenderNotifyProc = *const fn (
+    self: *anyopaque,
+    proc: ?AURenderCallback,
+    user_data: ?*anyopaque,
+) callconv(.c) OSStatus;
 
-pub const AudioUnitRemoveRenderNotifyProc = *const fn (self: *anyopaque, proc: ?AURenderCallback, user_data: ?*anyopaque) callconv(.c) OSStatus;
+pub const AudioUnitRemoveRenderNotifyProc = *const fn (
+    self: *anyopaque,
+    proc: ?AURenderCallback,
+    user_data: ?*anyopaque,
+) callconv(.c) OSStatus;
 
-pub const AudioUnitScheduleParametersProc = *const fn (self: *anyopaque, events: ?[*]const AudioUnitParameterEvent, num_events: u32) callconv(.c) OSStatus;
+pub const AudioUnitScheduleParametersProc = *const fn (
+    self: *anyopaque,
+    events: ?[*]const AudioUnitParameterEvent,
+    num_events: u32,
+) callconv(.c) OSStatus;
 
-pub const AudioUnitResetProc = *const fn (self: *anyopaque, in_scope: AudioUnitScope, in_element: AudioUnitElement) callconv(.c) OSStatus;
+pub const AudioUnitResetProc = *const fn (
+    self: *anyopaque,
+    in_scope: AudioUnitScope,
+    in_element: AudioUnitElement,
+) callconv(.c) OSStatus;
 
-pub const AudioUnitComplexRenderProc = *const fn (self: *anyopaque, io_action_flags: ?*AudioUnitRenderActionFlags, in_time_stamp: ?*const AudioTimeStamp, in_output_bus_number: u32, in_number_of_packets: u32, out_number_of_packets: ?*u32, out_packet_descriptions: ?[*]AudioStreamPacketDescription, io_data: ?*AudioBufferList, out_metadata: ?*anyopaque, out_metadata_byte_size: ?*u32) callconv(.c) OSStatus;
+pub const AudioUnitComplexRenderProc = *const fn (
+    self: *anyopaque,
+    io_action_flags: ?*AudioUnitRenderActionFlags,
+    in_time_stamp: ?*const AudioTimeStamp,
+    in_output_bus_number: u32,
+    in_number_of_packets: u32,
+    out_number_of_packets: ?*u32,
+    out_packet_descriptions: ?[*]AudioStreamPacketDescription,
+    io_data: ?*AudioBufferList,
+    out_metadata: ?*anyopaque,
+    out_metadata_byte_size: ?*u32,
+) callconv(.c) OSStatus;
 
-pub const AudioUnitProcessProc = *const fn (self: *anyopaque, io_action_flags: ?*AudioUnitRenderActionFlags, in_time_stamp: ?*const AudioTimeStamp, in_number_frames: u32, io_data: ?*AudioBufferList) callconv(.c) OSStatus;
+pub const AudioUnitProcessProc = *const fn (
+    self: *anyopaque,
+    io_action_flags: ?*AudioUnitRenderActionFlags,
+    in_time_stamp: ?*const AudioTimeStamp,
+    in_number_frames: u32,
+    io_data: ?*AudioBufferList,
+) callconv(.c) OSStatus;
 
-pub const AudioUnitProcessMultipleProc = *const fn (self: *anyopaque, io_action_flags: ?*AudioUnitRenderActionFlags, in_time_stamp: ?*const AudioTimeStamp, in_number_frames: u32, in_number_input_buffer_lists: u32, in_input_buffer_lists: ?[*]*const AudioBufferList, in_number_output_buffer_lists: u32, io_output_buffer_lists: ?[*]*AudioBufferList) callconv(.c) OSStatus;
+pub const AudioUnitProcessMultipleProc = *const fn (
+    self: *anyopaque,
+    io_action_flags: ?*AudioUnitRenderActionFlags,
+    in_time_stamp: ?*const AudioTimeStamp,
+    in_number_frames: u32,
+    in_number_input_buffer_lists: u32,
+    in_input_buffer_lists: ?[*]*const AudioBufferList,
+    in_number_output_buffer_lists: u32,
+    io_output_buffer_lists: ?[*]*AudioBufferList,
+) callconv(.c) OSStatus;
 
-pub const AudioUnitGetParameterProc = *const fn (in_component_storage: *anyopaque, in_id: AudioUnitParameterID, in_scope: AudioUnitScope, in_element: AudioUnitElement, out_value: ?*AudioUnitParameterValue) callconv(.c) OSStatus;
+pub const AudioUnitGetParameterProc = *const fn (
+    in_component_storage: *anyopaque,
+    in_id: AudioUnitParameterID,
+    in_scope: AudioUnitScope,
+    in_element: AudioUnitElement,
+    out_value: ?*AudioUnitParameterValue,
+) callconv(.c) OSStatus;
 
-pub const AudioUnitSetParameterProc = *const fn (in_component_storage: *anyopaque, in_id: AudioUnitParameterID, in_scope: AudioUnitScope, in_element: AudioUnitElement, in_value: AudioUnitParameterValue, in_buffer_offset_in_frames: u32) callconv(.c) OSStatus;
+pub const AudioUnitSetParameterProc = *const fn (
+    in_component_storage: *anyopaque,
+    in_id: AudioUnitParameterID,
+    in_scope: AudioUnitScope,
+    in_element: AudioUnitElement,
+    in_value: AudioUnitParameterValue,
+    in_buffer_offset_in_frames: u32,
+) callconv(.c) OSStatus;
 
-pub const AudioUnitRenderProc = *const fn (in_component_storage: *anyopaque, io_action_flags: ?*AudioUnitRenderActionFlags, in_time_stamp: ?*const AudioTimeStamp, in_output_bus_number: u32, in_number_frames: u32, io_data: ?*AudioBufferList) callconv(.c) OSStatus;
+pub const AudioUnitRenderProc = *const fn (
+    in_component_storage: *anyopaque,
+    io_action_flags: ?*AudioUnitRenderActionFlags,
+    in_time_stamp: ?*const AudioTimeStamp,
+    in_output_bus_number: u32,
+    in_number_frames: u32,
+    io_data: ?*AudioBufferList,
+) callconv(.c) OSStatus;

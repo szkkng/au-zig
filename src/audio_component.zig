@@ -42,16 +42,36 @@ pub const AudioComponentPlugInInterface = extern struct {
 pub const AudioComponentFactoryFunction = *const fn (in_desc: *const AudioComponentDescription) callconv(.c) ?*AudioComponentPlugInInterface;
 
 pub extern fn AudioComponentFindNext(in_component: ?AudioComponent, in_desc: *const AudioComponentDescription) ?AudioComponent;
+
 pub extern fn AudioComponentCount(in_desc: *const AudioComponentDescription) u32;
+
 pub extern fn AudioComponentCopyName(in_component: AudioComponent, out_name: *?CFStringRef) OSStatus;
+
 pub extern fn AudioComponentGetDescription(in_component: AudioComponent, out_desc: *AudioComponentDescription) OSStatus;
+
 pub extern fn AudioComponentGetVersion(in_component: AudioComponent, out_version: *u32) OSStatus;
+
 pub extern fn AudioComponentInstanceNew(in_component: AudioComponent, out_instance: *?AudioComponentInstance) OSStatus;
-pub extern fn AudioComponentInstantiate(in_component: AudioComponent, in_options: AudioComponentInstantiationOptions, in_completion_handler: *anyopaque) void;
+
+pub extern fn AudioComponentInstantiate(
+    in_component: AudioComponent,
+    in_options: AudioComponentInstantiationOptions,
+    in_completion_handler: *anyopaque,
+) void;
+
 pub extern fn AudioComponentInstanceDispose(in_instance: AudioComponentInstance) OSStatus;
+
 pub extern fn AudioComponentInstanceGetComponent(in_instance: AudioComponentInstance) ?AudioComponent;
+
 pub extern fn AudioComponentInstanceCanDo(in_instance: AudioComponentInstance, in_selector_id: i16) Boolean;
-pub extern fn AudioComponentRegister(in_desc: *const AudioComponentDescription, in_name: CFStringRef, in_version: u32, in_factory: AudioComponentFactoryFunction) ?AudioComponent;
+
+pub extern fn AudioComponentRegister(
+    in_desc: *const AudioComponentDescription,
+    in_name: CFStringRef,
+    in_version: u32,
+    in_factory: AudioComponentFactoryFunction,
+) ?AudioComponent;
+
 pub extern fn AudioComponentCopyConfigurationInfo(in_component: AudioComponent, out_configuration_info: *?CFDictionaryRef) OSStatus;
 
 pub const AudioComponentValidationResult = enum(u32) {
@@ -68,8 +88,17 @@ pub const audio_component_configuration_info = struct {
     pub const validation_result = "ValidationResult";
 };
 
-pub extern fn AudioComponentValidate(in_component: AudioComponent, in_validation_parameters: ?CFDictionaryRef, out_validation_result: *AudioComponentValidationResult) OSStatus;
-pub extern fn AudioComponentValidateWithResults(in_component: AudioComponent, in_validation_parameters: ?CFDictionaryRef, in_completion_handler: *anyopaque) OSStatus;
+pub extern fn AudioComponentValidate(
+    in_component: AudioComponent,
+    in_validation_parameters: ?CFDictionaryRef,
+    out_validation_result: *AudioComponentValidationResult,
+) OSStatus;
+
+pub extern fn AudioComponentValidateWithResults(
+    in_component: AudioComponent,
+    in_validation_parameters: ?CFDictionaryRef,
+    in_completion_handler: *anyopaque,
+) OSStatus;
 
 pub const audio_component_validation_parameter = struct {
     pub const time_out = "TimeOut";
