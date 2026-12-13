@@ -55,6 +55,21 @@ pub fn assertCompatible(comptime CType: type, comptime ZigType: type) void {
             .int => assertCompatible(CType, zig.backing_integer orelse incompatible(CType, ZigType)),
             else => incompatible(CType, ZigType),
         },
+        .@"union" => |zig| switch (@typeInfo(CType)) {
+            .@"union" => {
+                if (zig.layout != .@"extern") incompatible(CType, ZigType);
+                if (@sizeOf(CType) != @sizeOf(ZigType) or @alignOf(CType) != @alignOf(ZigType)) incompatible(CType, ZigType);
+
+                const c_names = std.meta.fieldNames(CType);
+                const zig_names = std.meta.fieldNames(ZigType);
+                if (c_names.len != zig_names.len) incompatible(CType, ZigType);
+
+                for (c_names, zig_names) |c_name, zig_name| {
+                    assertCompatible(@FieldType(CType, c_name), @FieldType(ZigType, zig_name));
+                }
+            },
+            else => incompatible(CType, ZigType),
+        },
         .@"fn" => |zig| switch (@typeInfo(CType)) {
             .@"fn" => |c| {
                 if (!std.meta.eql(c.attrs, zig.attrs)) incompatible(CType, ZigType);

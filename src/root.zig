@@ -58,3 +58,17 @@ pub const audio_component_configuration_info = audio_component.audio_component_c
 pub const AudioComponentValidate = audio_component.AudioComponentValidate;
 pub const AudioComponentValidateWithResults = audio_component.AudioComponentValidateWithResults;
 pub const audio_component_validation_parameter = audio_component.audio_component_validation_parameter;
+
+const au_component = @import("au_component.zig");
+pub const AudioUnit = au_component.AudioUnit;
+pub const audio_unit_type = au_component.audio_unit_type;
+pub const AudioUnitRenderActionFlags = au_component.AudioUnitRenderActionFlags;
+pub const AudioUnitPropertyID = au_component.AudioUnitPropertyID;
+pub const AudioUnitScope = au_component.AudioUnitScope;
+pub const AudioUnitElement = au_component.AudioUnitElement;
+pub const AudioUnitParameterID = au_component.AudioUnitParameterID;
+pub const AudioUnitParameterValue = au_component.AudioUnitParameterValue;
+pub const AUParameterEventType = au_component.AUParameterEventType;
+pub const AudioUnitParameterEvent = au_component.AudioUnitParameterEvent;
+pub const AudioUnitParameter = au_component.AudioUnitParameter;
+pub const AudioUnitProperty = au_component.AudioUnitProperty;
