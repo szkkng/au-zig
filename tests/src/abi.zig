@@ -23,6 +23,33 @@ pub fn assertCompatible(comptime CType: type, comptime ZigType: type) void {
             if (@typeInfo(CType) != .@"opaque") incompatible(CType, ZigType);
             if ((CType == anyopaque) != (ZigType == anyopaque)) incompatible(CType, ZigType);
         },
+        .optional => |zig| {
+            if (@typeInfo(zig.child) != .pointer) incompatible(CType, ZigType);
+            assertCompatible(CType, zig.child);
+        },
+        .array => |zig| switch (@typeInfo(CType)) {
+            .array => |c| {
+                if (c.len != zig.len) incompatible(CType, ZigType);
+                assertCompatible(c.child, zig.child);
+            },
+            else => incompatible(CType, ZigType),
+        },
+        .@"struct" => |zig| switch (@typeInfo(CType)) {
+            .@"struct" => {
+                if (zig.layout != .@"extern") incompatible(CType, ZigType);
+                if (@sizeOf(CType) != @sizeOf(ZigType) or @alignOf(CType) != @alignOf(ZigType)) incompatible(CType, ZigType);
+
+                const c_names = std.meta.fieldNames(CType);
+                const zig_names = std.meta.fieldNames(ZigType);
+                if (c_names.len != zig_names.len) incompatible(CType, ZigType);
+
+                for (c_names, zig_names) |c_name, zig_name| {
+                    if (@offsetOf(CType, c_name) != @offsetOf(ZigType, zig_name)) incompatible(CType, ZigType);
+                    assertCompatible(@FieldType(CType, c_name), @FieldType(ZigType, zig_name));
+                }
+            },
+            else => incompatible(CType, ZigType),
+        },
         else => incompatible(CType, ZigType),
     }
 }

@@ -11,3 +11,7 @@ pub const CFArrayRef = core_foundation.CFArrayRef;
 pub const CFDictionaryRef = core_foundation.CFDictionaryRef;
 pub const CFURLRef = core_foundation.CFURLRef;
 pub const CFRunLoopRef = core_foundation.CFRunLoopRef;
+
+const core_audio_base_types = @import("core_audio_base_types.zig");
+pub const AudioBuffer = core_audio_base_types.AudioBuffer;
+pub const AudioBufferList = core_audio_base_types.AudioBufferList;
