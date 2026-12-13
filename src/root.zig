@@ -31,3 +31,13 @@ pub const AudioChannelFlags = core_audio_base_types.AudioChannelFlags;
 pub const AudioChannelCoordinateIndex = core_audio_base_types.AudioChannelCoordinateIndex;
 pub const AudioChannelDescription = core_audio_base_types.AudioChannelDescription;
 pub const AudioChannelLayout = core_audio_base_types.AudioChannelLayout;
+
+const audio_component = @import("audio_component.zig");
+pub const AudioComponentFlags = audio_component.AudioComponentFlags;
+pub const AudioComponentInstantiationOptions = audio_component.AudioComponentInstantiationOptions;
+pub const AudioComponentDescription = audio_component.AudioComponentDescription;
+pub const AudioComponent = audio_component.AudioComponent;
+pub const AudioComponentInstance = audio_component.AudioComponentInstance;
+pub const AudioComponentMethod = audio_component.AudioComponentMethod;
+pub const AudioComponentPlugInInterface = audio_component.AudioComponentPlugInInterface;
+pub const AudioComponentFactoryFunction = audio_component.AudioComponentFactoryFunction;

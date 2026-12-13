@@ -55,6 +55,18 @@ pub fn assertCompatible(comptime CType: type, comptime ZigType: type) void {
             .int => assertCompatible(CType, zig.backing_integer orelse incompatible(CType, ZigType)),
             else => incompatible(CType, ZigType),
         },
+        .@"fn" => |zig| switch (@typeInfo(CType)) {
+            .@"fn" => |c| {
+                if (!std.meta.eql(c.attrs, zig.attrs)) incompatible(CType, ZigType);
+                if (c.param_types.len != zig.param_types.len) incompatible(CType, ZigType);
+
+                for (c.param_types, zig.param_types) |c_param, zig_param| {
+                    assertCompatible(c_param.?, zig_param.?);
+                }
+                assertCompatible(c.return_type.?, zig.return_type.?);
+            },
+            else => incompatible(CType, ZigType),
+        },
         else => incompatible(CType, ZigType),
     }
 }
