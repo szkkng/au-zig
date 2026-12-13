@@ -64,6 +64,7 @@ fn incompatible(comptime CType: type, comptime ZigType: type) noreturn {
 }
 
 pub fn assertEnum(comptime CInt: type, comptime ZigEnum: type, comptime values: anytype) void {
+    @setEvalBranchQuota(100_000);
     assertCompatible(CInt, ZigEnum);
 
     for (std.meta.fieldNames(@TypeOf(values))) |name| {

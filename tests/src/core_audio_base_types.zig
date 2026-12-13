@@ -440,4 +440,51 @@ comptime {
     for ([_]au.AudioChannelLayoutTag{ .use_channel_bitmap, .mono, .mpeg_5_1_a, .cicp_13, .end_reserved }) |tag| {
         abi.assertEqual(c.AudioChannelLayoutTag_GetNumberOfChannels(@backingInt(tag)), tag.getNumberOfChannels());
     }
+
+    abi.assertCompatible(c.AudioChannelBitmap, au.AudioChannelBitmap);
+    abi.assertEqual(c.kAudioChannelBit_Left, @backingInt(au.AudioChannelBitmap{ .left = true }));
+    abi.assertEqual(c.kAudioChannelBit_Right, @backingInt(au.AudioChannelBitmap{ .right = true }));
+    abi.assertEqual(c.kAudioChannelBit_Center, @backingInt(au.AudioChannelBitmap{ .center = true }));
+    abi.assertEqual(c.kAudioChannelBit_LFEScreen, @backingInt(au.AudioChannelBitmap{ .lfe_screen = true }));
+    abi.assertEqual(c.kAudioChannelBit_LeftSurround, @backingInt(au.AudioChannelBitmap{ .left_surround = true }));
+    abi.assertEqual(c.kAudioChannelBit_RightSurround, @backingInt(au.AudioChannelBitmap{ .right_surround = true }));
+    abi.assertEqual(c.kAudioChannelBit_LeftCenter, @backingInt(au.AudioChannelBitmap{ .left_center = true }));
+    abi.assertEqual(c.kAudioChannelBit_RightCenter, @backingInt(au.AudioChannelBitmap{ .right_center = true }));
+    abi.assertEqual(c.kAudioChannelBit_CenterSurround, @backingInt(au.AudioChannelBitmap{ .center_surround = true }));
+    abi.assertEqual(c.kAudioChannelBit_LeftSurroundDirect, @backingInt(au.AudioChannelBitmap{ .left_surround_direct = true }));
+    abi.assertEqual(c.kAudioChannelBit_RightSurroundDirect, @backingInt(au.AudioChannelBitmap{ .right_surround_direct = true }));
+    abi.assertEqual(c.kAudioChannelBit_TopCenterSurround, @backingInt(au.AudioChannelBitmap{ .top_center_surround = true }));
+    abi.assertEqual(c.kAudioChannelBit_VerticalHeightLeft, @backingInt(au.AudioChannelBitmap{ .vertical_height_left = true }));
+    abi.assertEqual(c.kAudioChannelBit_VerticalHeightCenter, @backingInt(au.AudioChannelBitmap{ .vertical_height_center = true }));
+    abi.assertEqual(c.kAudioChannelBit_VerticalHeightRight, @backingInt(au.AudioChannelBitmap{ .vertical_height_right = true }));
+    abi.assertEqual(c.kAudioChannelBit_TopBackLeft, @backingInt(au.AudioChannelBitmap{ .top_back_left = true }));
+    abi.assertEqual(c.kAudioChannelBit_TopBackCenter, @backingInt(au.AudioChannelBitmap{ .top_back_center = true }));
+    abi.assertEqual(c.kAudioChannelBit_TopBackRight, @backingInt(au.AudioChannelBitmap{ .top_back_right = true }));
+    abi.assertEqual(c.kAudioChannelBit_LeftTopFront, @backingInt(au.AudioChannelBitmap.left_top_front));
+    abi.assertEqual(c.kAudioChannelBit_CenterTopFront, @backingInt(au.AudioChannelBitmap.center_top_front));
+    abi.assertEqual(c.kAudioChannelBit_RightTopFront, @backingInt(au.AudioChannelBitmap.right_top_front));
+    abi.assertEqual(c.kAudioChannelBit_LeftTopMiddle, @backingInt(au.AudioChannelBitmap{ .left_top_middle = true }));
+    abi.assertEqual(c.kAudioChannelBit_CenterTopMiddle, @backingInt(au.AudioChannelBitmap.center_top_middle));
+    abi.assertEqual(c.kAudioChannelBit_RightTopMiddle, @backingInt(au.AudioChannelBitmap{ .right_top_middle = true }));
+    abi.assertEqual(c.kAudioChannelBit_LeftTopRear, @backingInt(au.AudioChannelBitmap{ .left_top_rear = true }));
+    abi.assertEqual(c.kAudioChannelBit_CenterTopRear, @backingInt(au.AudioChannelBitmap{ .center_top_rear = true }));
+    abi.assertEqual(c.kAudioChannelBit_RightTopRear, @backingInt(au.AudioChannelBitmap{ .right_top_rear = true }));
+
+    abi.assertCompatible(c.AudioChannelFlags, au.AudioChannelFlags);
+    abi.assertEqual(c.kAudioChannelFlags_AllOff, @backingInt(au.AudioChannelFlags.all_off));
+    abi.assertEqual(c.kAudioChannelFlags_RectangularCoordinates, @backingInt(au.AudioChannelFlags{ .rectangular_coordinates = true }));
+    abi.assertEqual(c.kAudioChannelFlags_SphericalCoordinates, @backingInt(au.AudioChannelFlags{ .spherical_coordinates = true }));
+    abi.assertEqual(c.kAudioChannelFlags_Meters, @backingInt(au.AudioChannelFlags{ .meters = true }));
+
+    abi.assertEnum(c.AudioChannelCoordinateIndex, au.AudioChannelCoordinateIndex, .{
+        .left_right = c.kAudioChannelCoordinates_LeftRight,
+        .back_front = c.kAudioChannelCoordinates_BackFront,
+        .down_up = c.kAudioChannelCoordinates_DownUp,
+        .azimuth = c.kAudioChannelCoordinates_Azimuth,
+        .elevation = c.kAudioChannelCoordinates_Elevation,
+        .distance = c.kAudioChannelCoordinates_Distance,
+    });
+
+    abi.assertCompatible(c.AudioChannelDescription, au.AudioChannelDescription);
+    abi.assertCompatible(c.AudioChannelLayout, au.AudioChannelLayout);
 }

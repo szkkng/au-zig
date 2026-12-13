@@ -486,3 +486,70 @@ pub const AudioChannelLayoutTag = enum(u32) {
         return @backingInt(self) & 0x0000FFFF;
     }
 };
+
+pub const AudioChannelBitmap = bitpack struct(u32) {
+    left: bool = false,
+    right: bool = false,
+    center: bool = false,
+    lfe_screen: bool = false,
+    left_surround: bool = false,
+    right_surround: bool = false,
+    left_center: bool = false,
+    right_center: bool = false,
+    center_surround: bool = false,
+    left_surround_direct: bool = false,
+    right_surround_direct: bool = false,
+    top_center_surround: bool = false,
+    vertical_height_left: bool = false,
+    vertical_height_center: bool = false,
+    vertical_height_right: bool = false,
+    top_back_left: bool = false,
+    top_back_center: bool = false,
+    top_back_right: bool = false,
+    _18: u3 = 0,
+    left_top_middle: bool = false,
+    _22: u1 = 0,
+    right_top_middle: bool = false,
+    left_top_rear: bool = false,
+    center_top_rear: bool = false,
+    right_top_rear: bool = false,
+    _: u5 = 0,
+
+    pub const left_top_front: @This() = .{ .vertical_height_left = true };
+    pub const center_top_front: @This() = .{ .vertical_height_center = true };
+    pub const right_top_front: @This() = .{ .vertical_height_right = true };
+    pub const center_top_middle: @This() = .{ .top_center_surround = true };
+};
+
+pub const AudioChannelFlags = bitpack struct(u32) {
+    rectangular_coordinates: bool = false,
+    spherical_coordinates: bool = false,
+    meters: bool = false,
+    _: u29 = 0,
+
+    pub const all_off: @This() = .{};
+};
+
+pub const AudioChannelCoordinateIndex = enum(u32) {
+    left_right = 0,
+    back_front = 1,
+    down_up = 2,
+    _,
+
+    pub const azimuth: @This() = .left_right;
+    pub const elevation: @This() = .back_front;
+    pub const distance: @This() = .down_up;
+};
+
+pub const AudioChannelDescription = extern struct {
+    channel_label: AudioChannelLabel,
+    channel_flags: AudioChannelFlags,
+    coordinates: [3]f32,
+};
+
+pub const AudioChannelLayout = extern struct {
+    channel_layout_tag: AudioChannelLayoutTag,
+    channel_bitmap: AudioChannelBitmap,
+    number_channel_descriptions: u32,
+    channel_descriptions: [1]AudioChannelDescription,
+};
