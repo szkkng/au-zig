@@ -24,3 +24,4 @@ pub const SMPTETimeFlags = core_audio_base_types.SMPTETimeFlags;
 pub const SMPTETime = core_audio_base_types.SMPTETime;
 pub const AudioTimeStampFlags = core_audio_base_types.AudioTimeStampFlags;
 pub const AudioTimeStamp = core_audio_base_types.AudioTimeStamp;
+pub const AudioChannelLabel = core_audio_base_types.AudioChannelLabel;
