@@ -51,6 +51,28 @@ comptime {
     abi.assertCompatible(c.AudioUnitPropertyListenerProc, au.AudioUnitPropertyListenerProc);
     abi.assertCompatible(c.AUInputSamplesInOutputCallback, au.AUInputSamplesInOutputCallback);
 
+    abi.assertCompatible(@TypeOf(c.kAudioComponentRegistrationsChangedNotification), @TypeOf(au.kAudioComponentRegistrationsChangedNotification));
+    abi.assertCompatible(@TypeOf(c.kAudioComponentInstanceInvalidationNotification), @TypeOf(au.kAudioComponentInstanceInvalidationNotification));
+
+    abi.assertCompatible(@TypeOf(c.AudioUnitInitialize), @TypeOf(au.AudioUnitInitialize));
+    abi.assertCompatible(@TypeOf(c.AudioUnitUninitialize), @TypeOf(au.AudioUnitUninitialize));
+    abi.assertCompatible(@TypeOf(c.AudioUnitGetPropertyInfo), @TypeOf(au.AudioUnitGetPropertyInfo));
+    abi.assertCompatible(@TypeOf(c.AudioUnitGetProperty), @TypeOf(au.AudioUnitGetProperty));
+    abi.assertCompatible(@TypeOf(c.AudioUnitSetProperty), @TypeOf(au.AudioUnitSetProperty));
+    abi.assertCompatible(@TypeOf(c.AudioUnitAddPropertyListener), @TypeOf(au.AudioUnitAddPropertyListener));
+    abi.assertCompatible(@TypeOf(c.AudioUnitRemovePropertyListenerWithUserData), @TypeOf(au.AudioUnitRemovePropertyListenerWithUserData));
+    abi.assertCompatible(@TypeOf(c.AudioUnitAddRenderNotify), @TypeOf(au.AudioUnitAddRenderNotify));
+    abi.assertCompatible(@TypeOf(c.AudioUnitRemoveRenderNotify), @TypeOf(au.AudioUnitRemoveRenderNotify));
+    abi.assertCompatible(@TypeOf(c.AudioUnitGetParameter), @TypeOf(au.AudioUnitGetParameter));
+    abi.assertCompatible(@TypeOf(c.AudioUnitSetParameter), @TypeOf(au.AudioUnitSetParameter));
+    abi.assertCompatible(@TypeOf(c.AudioUnitScheduleParameters), @TypeOf(au.AudioUnitScheduleParameters));
+    abi.assertCompatible(@TypeOf(c.AudioUnitRender), @TypeOf(au.AudioUnitRender));
+    abi.assertCompatible(@TypeOf(c.AudioUnitProcess), @TypeOf(au.AudioUnitProcess));
+    abi.assertCompatible(@TypeOf(c.AudioUnitProcessMultiple), @TypeOf(au.AudioUnitProcessMultiple));
+    abi.assertCompatible(@TypeOf(c.AudioUnitReset), @TypeOf(au.AudioUnitReset));
+    abi.assertCompatible(@TypeOf(c.AudioUnitExtensionSetComponentList), @TypeOf(au.AudioUnitExtensionSetComponentList));
+    abi.assertCompatible(@TypeOf(c.AudioUnitExtensionCopyComponentList), @TypeOf(au.AudioUnitExtensionCopyComponentList));
+
     abi.assertEqual(c.kAudioUnitRange, au.audio_unit_range);
     abi.assertEqual(c.kAudioUnitInitializeSelect, au.audio_unit_initialize_select);
     abi.assertEqual(c.kAudioUnitUninitializeSelect, au.audio_unit_uninitialize_select);
