@@ -93,6 +93,13 @@ pub fn assertEnum(comptime CInt: type, comptime ZigEnum: type, comptime values: 
     }
 }
 
+pub fn assertEqualStrings(comptime expected: []const u8, comptime actual: []const u8) void {
+    @setEvalBranchQuota(100_000);
+    if (!std.mem.eql(u8, expected, actual)) {
+        @compileError(std.fmt.comptimePrint("expected \"{s}\", found \"{s}\"", .{ expected, actual }));
+    }
+}
+
 pub fn assertEqual(comptime expected: anytype, comptime actual: anytype) void {
     if (expected != actual) {
         @compileError(std.fmt.comptimePrint("expected {any}, found {any}", .{ expected, actual }));

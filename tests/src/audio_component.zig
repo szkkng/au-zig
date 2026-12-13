@@ -20,4 +20,33 @@ comptime {
     abi.assertCompatible(c.AudioComponentMethod, au.AudioComponentMethod);
     abi.assertCompatible(c.AudioComponentPlugInInterface, au.AudioComponentPlugInInterface);
     abi.assertCompatible(c.AudioComponentFactoryFunction, au.AudioComponentFactoryFunction);
+
+    abi.assertCompatible(@TypeOf(c.AudioComponentFindNext), @TypeOf(au.AudioComponentFindNext));
+    abi.assertCompatible(@TypeOf(c.AudioComponentCount), @TypeOf(au.AudioComponentCount));
+    abi.assertCompatible(@TypeOf(c.AudioComponentCopyName), @TypeOf(au.AudioComponentCopyName));
+    abi.assertCompatible(@TypeOf(c.AudioComponentGetDescription), @TypeOf(au.AudioComponentGetDescription));
+    abi.assertCompatible(@TypeOf(c.AudioComponentGetVersion), @TypeOf(au.AudioComponentGetVersion));
+    abi.assertCompatible(@TypeOf(c.AudioComponentInstanceNew), @TypeOf(au.AudioComponentInstanceNew));
+    abi.assertCompatible(@TypeOf(c.AudioComponentInstanceDispose), @TypeOf(au.AudioComponentInstanceDispose));
+    abi.assertCompatible(@TypeOf(c.AudioComponentInstanceGetComponent), @TypeOf(au.AudioComponentInstanceGetComponent));
+    abi.assertCompatible(@TypeOf(c.AudioComponentInstanceCanDo), @TypeOf(au.AudioComponentInstanceCanDo));
+    abi.assertCompatible(@TypeOf(c.AudioComponentRegister), @TypeOf(au.AudioComponentRegister));
+    abi.assertCompatible(@TypeOf(c.AudioComponentCopyConfigurationInfo), @TypeOf(au.AudioComponentCopyConfigurationInfo));
+
+    abi.assertEnum(c.AudioComponentValidationResult, au.AudioComponentValidationResult, .{
+        .unknown = c.kAudioComponentValidationResult_Unknown,
+        .passed = c.kAudioComponentValidationResult_Passed,
+        .failed = c.kAudioComponentValidationResult_Failed,
+        .timed_out = c.kAudioComponentValidationResult_TimedOut,
+        .unauthorized_error_open = c.kAudioComponentValidationResult_UnauthorizedError_Open,
+        .unauthorized_error_init = c.kAudioComponentValidationResult_UnauthorizedError_Init,
+    });
+
+    abi.assertEqualStrings(c.kAudioComponentConfigurationInfo_ValidationResult, au.audio_component_configuration_info.validation_result);
+
+    abi.assertCompatible(@TypeOf(c.AudioComponentValidate), @TypeOf(au.AudioComponentValidate));
+
+    abi.assertEqualStrings(c.kAudioComponentValidationParameter_TimeOut, au.audio_component_validation_parameter.time_out);
+    abi.assertEqualStrings(c.kAudioComponentValidationParameter_ForceValidation, au.audio_component_validation_parameter.force_validation);
+    abi.assertEqualStrings(c.kAudioComponentValidationParameter_LoadOutOfProcess, au.audio_component_validation_parameter.load_out_of_process);
 }
