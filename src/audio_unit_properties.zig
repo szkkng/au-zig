@@ -5,6 +5,22 @@ const AudioUnitScope = @import("au_component.zig").AudioUnitScope;
 const AudioUnitParameterID = @import("au_component.zig").AudioUnitParameterID;
 const AURenderCallback = @import("au_component.zig").AURenderCallback;
 
+pub const au_preset_version_key = "version";
+pub const au_preset_type_key = "type";
+pub const au_preset_subtype_key = "subtype";
+pub const au_preset_manufacturer_key = "manufacturer";
+pub const au_preset_data_key = "data";
+pub const au_preset_name_key = "name";
+pub const au_preset_number_key = "preset-number";
+pub const au_preset_render_quality_key = "render-quality";
+pub const au_preset_cpu_load_key = "cpu-load";
+pub const au_preset_element_name_key = "element-name";
+pub const au_preset_external_file_refs = "file-references";
+pub const au_preset_vst_data_key = "vstdata";
+pub const au_preset_vst_preset_key = "vstpreset";
+pub const au_preset_mas_data_key = "masdata";
+pub const au_preset_part_key = "part";
+
 pub const AudioUnitConnection = extern struct {
     source_audio_unit: ?AudioUnit,
     source_output_number: u32,
@@ -59,4 +75,17 @@ pub const AudioUnitCocoaViewInfo = extern struct {
 pub const AUHostVersionIdentifier = extern struct {
     host_name: CFStringRef,
     host_version: u32,
+};
+
+pub const audio_unit_configuration_info = struct {
+    pub const has_custom_view = "HasCustomView";
+    pub const channel_configurations = "ChannelConfigurations";
+    pub const initial_inputs = "InitialInputs";
+    pub const initial_outputs = "InitialOutputs";
+    pub const icon_url = "IconURL";
+    pub const bus_count_writable = "BusCountWritable";
+    pub const supported_channel_layout_tags = "SupportedChannelLayoutTags";
+    pub const midi_protocol = "MIDIProtocol";
+    pub const migrate_from_plugin = "MigrateFromPlugin";
+    pub const available_architectures = "AvailableArchitectures";
 };
