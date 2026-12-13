@@ -32,6 +32,14 @@ pub const AudioChannelCoordinateIndex = core_audio_base_types.AudioChannelCoordi
 pub const AudioChannelDescription = core_audio_base_types.AudioChannelDescription;
 pub const AudioChannelLayout = core_audio_base_types.AudioChannelLayout;
 
+const core_midi = @import("core_midi.zig");
+pub const MIDITimeStamp = core_midi.MIDITimeStamp;
+pub const MIDIProtocolID = core_midi.MIDIProtocolID;
+pub const MIDIEventPacket = core_midi.MIDIEventPacket;
+pub const MIDIEventList = core_midi.MIDIEventList;
+pub const MIDIPacket = core_midi.MIDIPacket;
+pub const MIDIPacketList = core_midi.MIDIPacketList;
+
 const audio_component = @import("audio_component.zig");
 pub const AudioComponentFlags = audio_component.AudioComponentFlags;
 pub const AudioComponentInstantiationOptions = audio_component.AudioComponentInstantiationOptions;
