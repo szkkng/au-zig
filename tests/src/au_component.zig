@@ -32,8 +32,103 @@ comptime {
     abi.assertEqual(c.kAudioUnitRenderAction_PostRenderError, @backingInt(au.AudioUnitRenderActionFlags{ .post_render_error = true }));
     abi.assertEqual(c.kAudioUnitRenderAction_DoNotCheckRenderArgs, @backingInt(au.AudioUnitRenderActionFlags{ .do_not_check_render_args = true }));
 
-    abi.assertCompatible(c.AudioUnitPropertyID, au.AudioUnitPropertyID);
-    abi.assertCompatible(c.AudioUnitScope, au.AudioUnitScope);
+    abi.assertEnum(c.AudioUnitPropertyID, au.AudioUnitPropertyID, .{
+        .class_info = c.kAudioUnitProperty_ClassInfo,
+        .make_connection = c.kAudioUnitProperty_MakeConnection,
+        .sample_rate = c.kAudioUnitProperty_SampleRate,
+        .parameter_list = c.kAudioUnitProperty_ParameterList,
+        .parameter_info = c.kAudioUnitProperty_ParameterInfo,
+        .cpu_load = c.kAudioUnitProperty_CPULoad,
+        .stream_format = c.kAudioUnitProperty_StreamFormat,
+        .element_count = c.kAudioUnitProperty_ElementCount,
+        .latency = c.kAudioUnitProperty_Latency,
+        .supported_num_channels = c.kAudioUnitProperty_SupportedNumChannels,
+        .maximum_frames_per_slice = c.kAudioUnitProperty_MaximumFramesPerSlice,
+        .parameter_value_strings = c.kAudioUnitProperty_ParameterValueStrings,
+        .audio_channel_layout = c.kAudioUnitProperty_AudioChannelLayout,
+        .tail_time = c.kAudioUnitProperty_TailTime,
+        .bypass_effect = c.kAudioUnitProperty_BypassEffect,
+        .last_render_error = c.kAudioUnitProperty_LastRenderError,
+        .set_render_callback = c.kAudioUnitProperty_SetRenderCallback,
+        .factory_presets = c.kAudioUnitProperty_FactoryPresets,
+        .render_quality = c.kAudioUnitProperty_RenderQuality,
+        .host_callbacks = c.kAudioUnitProperty_HostCallbacks,
+        .in_place_processing = c.kAudioUnitProperty_InPlaceProcessing,
+        .element_name = c.kAudioUnitProperty_ElementName,
+        .supported_channel_layout_tags = c.kAudioUnitProperty_SupportedChannelLayoutTags,
+        .present_preset = c.kAudioUnitProperty_PresentPreset,
+        .dependent_parameters = c.kAudioUnitProperty_DependentParameters,
+        .input_samples_in_output = c.kAudioUnitProperty_InputSamplesInOutput,
+        .should_allocate_buffer = c.kAudioUnitProperty_ShouldAllocateBuffer,
+        .frequency_response = c.kAudioUnitProperty_FrequencyResponse,
+        .parameter_history_info = c.kAudioUnitProperty_ParameterHistoryInfo,
+        .nick_name = c.kAudioUnitProperty_NickName,
+        .offline_render = c.kAudioUnitProperty_OfflineRender,
+        .parameter_id_name = c.kAudioUnitProperty_ParameterIDName,
+        .parameter_string_from_value = c.kAudioUnitProperty_ParameterStringFromValue,
+        .parameter_clump_name = c.kAudioUnitProperty_ParameterClumpName,
+        .parameter_value_from_string = c.kAudioUnitProperty_ParameterValueFromString,
+        .context_name = c.kAudioUnitProperty_ContextName,
+        .presentation_latency = c.kAudioUnitProperty_PresentationLatency,
+        .class_info_from_document = c.kAudioUnitProperty_ClassInfoFromDocument,
+        .request_view_controller = c.kAudioUnitProperty_RequestViewController,
+        .parameters_for_overview = c.kAudioUnitProperty_ParametersForOverview,
+        .supports_mpe = c.kAudioUnitProperty_SupportsMPE,
+        .render_context_observer = c.kAudioUnitProperty_RenderContextObserver,
+        .last_render_sample_time = c.kAudioUnitProperty_LastRenderSampleTime,
+        .loaded_out_of_process = c.kAudioUnitProperty_LoadedOutOfProcess,
+        .fast_dispatch = c.kAudioUnitProperty_FastDispatch,
+        .set_external_buffer = c.kAudioUnitProperty_SetExternalBuffer,
+        .get_ui_component_list = c.kAudioUnitProperty_GetUIComponentList,
+        .cocoa_ui = c.kAudioUnitProperty_CocoaUI,
+        .icon_location = c.kAudioUnitProperty_IconLocation,
+        .au_host_identifier = c.kAudioUnitProperty_AUHostIdentifier,
+        .midi_output_callback_info = c.kAudioUnitProperty_MIDIOutputCallbackInfo,
+        .midi_output_callback = c.kAudioUnitProperty_MIDIOutputCallback,
+        .midi_output_event_list_callback = c.kAudioUnitProperty_MIDIOutputEventListCallback,
+        .audio_unit_midi_protocol = c.kAudioUnitProperty_AudioUnitMIDIProtocol,
+        .host_midi_protocol = c.kAudioUnitProperty_HostMIDIProtocol,
+        .midi_output_buffer_size_hint = c.kAudioUnitProperty_MIDIOutputBufferSizeHint,
+
+        .remote_control_event_listener = c.kAudioUnitProperty_RemoteControlEventListener,
+        .is_inter_app_connected = c.kAudioUnitProperty_IsInterAppConnected,
+        .peer_url = c.kAudioUnitProperty_PeerURL,
+
+        .all_parameter_midi_mappings = c.kAudioUnitProperty_AllParameterMIDIMappings,
+        .add_parameter_midi_mapping = c.kAudioUnitProperty_AddParameterMIDIMapping,
+        .remove_parameter_midi_mapping = c.kAudioUnitProperty_RemoveParameterMIDIMapping,
+        .hot_map_parameter_midi_mapping = c.kAudioUnitProperty_HotMapParameterMIDIMapping,
+
+        .music_device_midixml_names = c.kMusicDeviceProperty_MIDIXMLNames,
+        .music_device_part_group = c.kMusicDeviceProperty_PartGroup,
+        .music_device_dual_scheduling_mode = c.kMusicDeviceProperty_DualSchedulingMode,
+        .music_device_supports_start_stop_note = c.kMusicDeviceProperty_SupportsStartStopNote,
+
+        .offline_input_size = c.kAudioUnitOfflineProperty_InputSize,
+        .offline_output_size = c.kAudioUnitOfflineProperty_OutputSize,
+        .offline_start_offset = c.kAudioUnitOfflineProperty_StartOffset,
+        .offline_preflight_requirements = c.kAudioUnitOfflineProperty_PreflightRequirements,
+        .offline_preflight_name = c.kAudioUnitOfflineProperty_PreflightName,
+
+        .distance_attenuation_data = c.kAudioUnitProperty_DistanceAttenuationData,
+
+        .migrate_from_plugin = c.kAudioUnitMigrateProperty_FromPlugin,
+        .migrate_old_automation = c.kAudioUnitMigrateProperty_OldAutomation,
+
+        .music_device_instrument_count = c.kMusicDeviceProperty_InstrumentCount,
+    });
+
+    abi.assertEnum(c.AudioUnitScope, au.AudioUnitScope, .{
+        .global = c.kAudioUnitScope_Global,
+        .input = c.kAudioUnitScope_Input,
+        .output = c.kAudioUnitScope_Output,
+        .group = c.kAudioUnitScope_Group,
+        .part = c.kAudioUnitScope_Part,
+        .note = c.kAudioUnitScope_Note,
+        .layer = c.kAudioUnitScope_Layer,
+        .layer_item = c.kAudioUnitScope_LayerItem,
+    });
+
     abi.assertCompatible(c.AudioUnitElement, au.AudioUnitElement);
     abi.assertCompatible(c.AudioUnitParameterID, au.AudioUnitParameterID);
     abi.assertCompatible(c.AudioUnitParameterValue, au.AudioUnitParameterValue);

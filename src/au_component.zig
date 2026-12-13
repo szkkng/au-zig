@@ -42,8 +42,105 @@ pub const AudioUnitRenderActionFlags = bitpack struct(u32) {
     _: u22 = 0,
 };
 
-pub const AudioUnitPropertyID = enum(u32) { _ };
-pub const AudioUnitScope = enum(u32) { _ };
+pub const AudioUnitPropertyID = enum(u32) {
+    class_info = 0,
+    make_connection = 1,
+    sample_rate = 2,
+    parameter_list = 3,
+    parameter_info = 4,
+    cpu_load = 6,
+    stream_format = 8,
+    element_count = 11,
+    latency = 12,
+    supported_num_channels = 13,
+    maximum_frames_per_slice = 14,
+    parameter_value_strings = 16,
+    audio_channel_layout = 19,
+    tail_time = 20,
+    bypass_effect = 21,
+    last_render_error = 22,
+    set_render_callback = 23,
+    factory_presets = 24,
+    render_quality = 26,
+    host_callbacks = 27,
+    in_place_processing = 29,
+    element_name = 30,
+    supported_channel_layout_tags = 32,
+    present_preset = 36,
+    dependent_parameters = 45,
+    input_samples_in_output = 49,
+    should_allocate_buffer = 51,
+    frequency_response = 52,
+    parameter_history_info = 53,
+    nick_name = 54,
+    offline_render = 37,
+    parameter_id_name = 34,
+    parameter_string_from_value = 33,
+    parameter_clump_name = 35,
+    parameter_value_from_string = 38,
+    context_name = 25,
+    presentation_latency = 40,
+    class_info_from_document = 50,
+    request_view_controller = 56,
+    parameters_for_overview = 57,
+    supports_mpe = 58,
+    render_context_observer = 60,
+    last_render_sample_time = 61,
+    loaded_out_of_process = 62,
+    fast_dispatch = 5,
+    set_external_buffer = 15,
+    get_ui_component_list = 18,
+    cocoa_ui = 31,
+    icon_location = 39,
+    au_host_identifier = 46,
+    midi_output_callback_info = 47,
+    midi_output_callback = 48,
+    midi_output_event_list_callback = 63,
+    audio_unit_midi_protocol = 64,
+    host_midi_protocol = 65,
+    midi_output_buffer_size_hint = 66,
+
+    remote_control_event_listener = 100,
+    is_inter_app_connected = 101,
+    peer_url = 102,
+
+    all_parameter_midi_mappings = 41,
+    add_parameter_midi_mapping = 42,
+    remove_parameter_midi_mapping = 43,
+    hot_map_parameter_midi_mapping = 44,
+
+    music_device_midixml_names = 1006,
+    music_device_part_group = 1010,
+    music_device_dual_scheduling_mode = 1013,
+    music_device_supports_start_stop_note = 1014,
+
+    offline_input_size = 3020,
+    offline_output_size = 3021,
+    offline_start_offset = 3022,
+    offline_preflight_requirements = 3023,
+    offline_preflight_name = 3024,
+
+    distance_attenuation_data = 3600,
+
+    migrate_from_plugin = 4000,
+    migrate_old_automation = 4001,
+
+    music_device_instrument_count = 1000,
+    _,
+};
+
+pub const AudioUnitScope = enum(u32) {
+    global = 0,
+    input = 1,
+    output = 2,
+    group = 3,
+    part = 4,
+    note = 5,
+    layer = 6,
+    layer_item = 7,
+    _,
+};
+
 pub const AudioUnitElement = u32;
 pub const AudioUnitParameterID = u32;
 pub const AudioUnitParameterValue = f32;
