@@ -126,7 +126,16 @@ pub const AudioUnitPropertyID = enum(u32) {
     migrate_old_automation = 4001,
 
     music_device_instrument_count = 1000,
+
+    src_algorithm = 9,
+    midi_control_mapping = 17,
+    current_preset = 28,
     _,
+
+    pub const parameter_value_name: @This() = .parameter_string_from_value;
+    pub const bus_count: @This() = .element_count;
+    pub const audio_offline_unit_input_size: @This() = .offline_input_size;
+    pub const audio_offline_unit_output_size: @This() = .offline_output_size;
 };
 
 pub const AudioUnitScope = enum(u32) {

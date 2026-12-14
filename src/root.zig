@@ -204,6 +204,11 @@ pub const AudioUnitOtherPluginDesc = audio_unit_properties.AudioUnitOtherPluginD
 pub const AudioUnitParameterValueTranslation = audio_unit_properties.AudioUnitParameterValueTranslation;
 pub const AudioUnitPresetMAS_SettingData = audio_unit_properties.AudioUnitPresetMAS_SettingData;
 pub const AudioUnitPresetMAS_Settings = audio_unit_properties.AudioUnitPresetMAS_Settings;
+pub const AUNumVersion = audio_unit_properties.AUNumVersion;
+pub const AUHostIdentifier = audio_unit_properties.AUHostIdentifier;
+pub const audio_unit_src_algorithm = audio_unit_properties.audio_unit_src_algorithm;
+pub const AudioUnitMIDIControlMapping = audio_unit_properties.AudioUnitMIDIControlMapping;
+pub const AudioUnitParameterValueName = audio_unit_properties.AudioUnitParameterValueName;
 
 const music_device = @import("music_device.zig");
 pub const MusicDeviceInstrumentID = music_device.MusicDeviceInstrumentID;

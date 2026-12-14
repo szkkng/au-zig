@@ -116,6 +116,14 @@ comptime {
         .migrate_old_automation = c.kAudioUnitMigrateProperty_OldAutomation,
 
         .music_device_instrument_count = c.kMusicDeviceProperty_InstrumentCount,
+
+        .src_algorithm = c.kAudioUnitProperty_SRCAlgorithm,
+        .midi_control_mapping = c.kAudioUnitProperty_MIDIControlMapping,
+        .current_preset = c.kAudioUnitProperty_CurrentPreset,
+        .parameter_value_name = c.kAudioUnitProperty_ParameterValueName,
+        .bus_count = c.kAudioUnitProperty_BusCount,
+        .audio_offline_unit_input_size = c.kAudioOfflineUnitProperty_InputSize,
+        .audio_offline_unit_output_size = c.kAudioOfflineUnitProperty_OutputSize,
     });
 
     abi.assertEnum(c.AudioUnitScope, au.AudioUnitScope, .{

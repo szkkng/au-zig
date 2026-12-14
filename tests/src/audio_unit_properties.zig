@@ -76,6 +76,10 @@ comptime {
     });
 
     abi.assertCompatible(c.AudioUnitParameterOptions, au.AudioUnitParameterOptions);
+    abi.assertEqual(c.kAudioUnitParameterFlag_Global, @backingInt(au.AudioUnitParameterOptions{ .global = true }));
+    abi.assertEqual(c.kAudioUnitParameterFlag_Input, @backingInt(au.AudioUnitParameterOptions{ .input = true }));
+    abi.assertEqual(c.kAudioUnitParameterFlag_Output, @backingInt(au.AudioUnitParameterOptions{ .output = true }));
+    abi.assertEqual(c.kAudioUnitParameterFlag_Group, @backingInt(au.AudioUnitParameterOptions{ .group = true }));
     abi.assertEqual(c.kAudioUnitParameterFlag_CFNameRelease, @backingInt(au.AudioUnitParameterOptions{ .cf_name_release = true }));
     abi.assertEqual(c.kAudioUnitParameterFlag_OmitFromPresets, @backingInt(au.AudioUnitParameterOptions{ .omit_from_presets = true }));
     abi.assertEqual(c.kAudioUnitParameterFlag_PlotHistory, @backingInt(au.AudioUnitParameterOptions{ .plot_history = true }));
@@ -100,6 +104,7 @@ comptime {
     abi.assertEqual(c.kAudioUnitParameterFlag_IsElementMeta, @backingInt(au.AudioUnitParameterOptions{ .is_element_meta = true }));
     abi.assertEqual(c.kAudioUnitParameterFlag_IsReadable, @backingInt(au.AudioUnitParameterOptions{ .is_readable = true }));
     abi.assertEqual(c.kAudioUnitParameterFlag_IsWritable, @backingInt(au.AudioUnitParameterOptions{ .is_writable = true }));
+    abi.assertEqual(c.kAudioUnitParameterFlag_HasName, @backingInt(au.AudioUnitParameterOptions.has_name));
 
     abi.assertCompatible(c.AudioUnitParameterInfo, au.AudioUnitParameterInfo);
 
@@ -180,4 +185,25 @@ comptime {
     abi.assertCompatible(c.AudioUnitParameterValueTranslation, au.AudioUnitParameterValueTranslation);
     abi.assertCompatible(c.AudioUnitPresetMAS_SettingData, au.AudioUnitPresetMAS_SettingData);
     abi.assertCompatible(c.AudioUnitPresetMAS_Settings, au.AudioUnitPresetMAS_Settings);
+
+    abi.assertCompatible(c.AUNumVersion, au.AUNumVersion);
+    abi.assertEqual(@offsetOf(c.AUNumVersion, "nonRelRev"), @offsetOf(au.AUNumVersion, "non_rel_rev"));
+    abi.assertEqual(@offsetOf(c.AUNumVersion, "stage"), @offsetOf(au.AUNumVersion, "stage"));
+    abi.assertEqual(@offsetOf(c.AUNumVersion, "minorAndBugRev"), @offsetOf(au.AUNumVersion, "minor_and_bug_rev"));
+    abi.assertEqual(@offsetOf(c.AUNumVersion, "majorRev"), @offsetOf(au.AUNumVersion, "major_rev"));
+    abi.assertCompatible(c.AUHostIdentifier, au.AUHostIdentifier);
+
+    abi.assertEqual(c.kAudioUnitSRCAlgorithm_Polyphase, au.audio_unit_src_algorithm.polyphase);
+    abi.assertEqual(c.kAudioUnitSRCAlgorithm_MediumQuality, au.audio_unit_src_algorithm.medium_quality);
+
+    abi.assertCompatible(c.AudioUnitMIDIControlMapping, au.AudioUnitMIDIControlMapping);
+    abi.assertEqual(@offsetOf(c.AudioUnitMIDIControlMapping, "midiNRPN"), @offsetOf(au.AudioUnitMIDIControlMapping, "midi_nrpn"));
+    abi.assertEqual(@offsetOf(c.AudioUnitMIDIControlMapping, "midiControl"), @offsetOf(au.AudioUnitMIDIControlMapping, "midi_control"));
+    abi.assertEqual(@offsetOf(c.AudioUnitMIDIControlMapping, "scope"), @offsetOf(au.AudioUnitMIDIControlMapping, "scope"));
+    abi.assertEqual(@offsetOf(c.AudioUnitMIDIControlMapping, "element"), @offsetOf(au.AudioUnitMIDIControlMapping, "element"));
+    abi.assertEqual(@offsetOf(c.AudioUnitMIDIControlMapping, "parameter"), @offsetOf(au.AudioUnitMIDIControlMapping, "parameter"));
+
+    abi.assertCompatible(c.AudioUnitParameterValueName, au.AudioUnitParameterValueName);
+    abi.assertEqual(?*const f32, @FieldType(au.AudioUnitParameterValueName, "in_value"));
+    abi.assertEqual(?au.CFStringRef, @FieldType(au.AudioUnitParameterValueName, "out_name"));
 }

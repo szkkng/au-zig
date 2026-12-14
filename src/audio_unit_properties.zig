@@ -1,5 +1,6 @@
 const OSStatus = @import("mac_types.zig").OSStatus;
 const Boolean = @import("mac_types.zig").Boolean;
+const fourCharCode = @import("mac_types.zig").fourCharCode;
 const CFStringRef = @import("core_foundation.zig").CFStringRef;
 const CFURLRef = @import("core_foundation.zig").CFURLRef;
 const AudioTimeStamp = @import("core_audio_base_types.zig").AudioTimeStamp;
@@ -195,7 +196,10 @@ pub const AudioUnitParameterUnit = enum(u32) {
 };
 
 pub const AudioUnitParameterOptions = bitpack struct(u32) {
-    _0: u4 = 0,
+    global: bool = false,
+    input: bool = false,
+    output: bool = false,
+    group: bool = false,
     cf_name_release: bool = false,
     _5: u8 = 0,
     omit_from_presets: bool = false,
@@ -224,6 +228,8 @@ pub const AudioUnitParameterOptions = bitpack struct(u32) {
         exponential = 5,
         _,
     };
+
+    pub const has_name: @This() = .{ .values_have_strings = true };
 
     const display_mask: u32 = (7 << 16) | (1 << 22);
 
@@ -377,4 +383,35 @@ pub const AudioUnitPresetMAS_Settings = extern struct {
     settings_version: u32,
     number_of_settings: u32,
     settings: [1]AudioUnitPresetMAS_SettingData,
+};
+
+pub const AUNumVersion = extern struct {
+    non_rel_rev: u8,
+    stage: u8,
+    minor_and_bug_rev: u8,
+    major_rev: u8,
+};
+
+pub const AUHostIdentifier = extern struct {
+    host_name: CFStringRef,
+    host_version: AUNumVersion,
+};
+
+pub const audio_unit_src_algorithm = struct {
+    pub const polyphase = fourCharCode("poly");
+    pub const medium_quality = fourCharCode("csrc");
+};
+
+pub const AudioUnitMIDIControlMapping = extern struct {
+    midi_nrpn: u16,
+    midi_control: u8,
+    scope: u8,
+    element: AudioUnitElement,
+    parameter: AudioUnitParameterID,
+};
+
+pub const AudioUnitParameterValueName = extern struct {
+    in_param_id: AudioUnitParameterID,
+    in_value: ?*const f32,
+    out_name: ?CFStringRef,
 };
