@@ -9,7 +9,9 @@ pub fn assertCompatible(comptime CType: type, comptime ZigType: type) void {
             assertCompatible(CType, zig.tag_type);
         },
         .int => |zig| switch (@typeInfo(CType)) {
-            .int => |c| if (c.signedness != zig.signedness or c.bits != zig.bits) incompatible(CType, ZigType),
+            .int => |c| if (CType == c_char) {
+                if (ZigType != u8) incompatible(CType, ZigType);
+            } else if (c.signedness != zig.signedness or c.bits != zig.bits) incompatible(CType, ZigType),
             else => incompatible(CType, ZigType),
         },
         .float => |zig| switch (@typeInfo(CType)) {

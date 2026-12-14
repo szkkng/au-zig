@@ -40,8 +40,81 @@ comptime {
     abi.assertCompatible(c.AUHostVersionIdentifier, au.AUHostVersionIdentifier);
     abi.assertCompatible(c.AUMIDIOutputCallbackStruct, au.AUMIDIOutputCallbackStruct);
     abi.assertCompatible(c.AUInputSamplesInOutputCallbackStruct, au.AUInputSamplesInOutputCallbackStruct);
+    abi.assertCompatible(c.AudioUnitParameterHistoryInfo, au.AudioUnitParameterHistoryInfo);
     abi.assertCompatible(c.AudioUnitRenderContext, au.AudioUnitRenderContext);
     abi.assertCompatible(c.AUEventSampleTime, au.AUEventSampleTime);
+
+    abi.assertEnum(c.AudioUnitParameterUnit, au.AudioUnitParameterUnit, .{
+        .generic = c.kAudioUnitParameterUnit_Generic,
+        .indexed = c.kAudioUnitParameterUnit_Indexed,
+        .boolean = c.kAudioUnitParameterUnit_Boolean,
+        .percent = c.kAudioUnitParameterUnit_Percent,
+        .seconds = c.kAudioUnitParameterUnit_Seconds,
+        .sample_frames = c.kAudioUnitParameterUnit_SampleFrames,
+        .phase = c.kAudioUnitParameterUnit_Phase,
+        .rate = c.kAudioUnitParameterUnit_Rate,
+        .hertz = c.kAudioUnitParameterUnit_Hertz,
+        .cents = c.kAudioUnitParameterUnit_Cents,
+        .relative_semi_tones = c.kAudioUnitParameterUnit_RelativeSemiTones,
+        .midi_note_number = c.kAudioUnitParameterUnit_MIDINoteNumber,
+        .midi_controller = c.kAudioUnitParameterUnit_MIDIController,
+        .decibels = c.kAudioUnitParameterUnit_Decibels,
+        .linear_gain = c.kAudioUnitParameterUnit_LinearGain,
+        .degrees = c.kAudioUnitParameterUnit_Degrees,
+        .equal_power_crossfade = c.kAudioUnitParameterUnit_EqualPowerCrossfade,
+        .mixer_fader_curve1 = c.kAudioUnitParameterUnit_MixerFaderCurve1,
+        .pan = c.kAudioUnitParameterUnit_Pan,
+        .meters = c.kAudioUnitParameterUnit_Meters,
+        .absolute_cents = c.kAudioUnitParameterUnit_AbsoluteCents,
+        .octaves = c.kAudioUnitParameterUnit_Octaves,
+        .bpm = c.kAudioUnitParameterUnit_BPM,
+        .beats = c.kAudioUnitParameterUnit_Beats,
+        .milliseconds = c.kAudioUnitParameterUnit_Milliseconds,
+        .ratio = c.kAudioUnitParameterUnit_Ratio,
+        .custom_unit = c.kAudioUnitParameterUnit_CustomUnit,
+        .midi2_controller = c.kAudioUnitParameterUnit_MIDI2Controller,
+    });
+
+    abi.assertCompatible(c.AudioUnitParameterOptions, au.AudioUnitParameterOptions);
+    abi.assertEqual(c.kAudioUnitParameterFlag_CFNameRelease, @backingInt(au.AudioUnitParameterOptions{ .cf_name_release = true }));
+    abi.assertEqual(c.kAudioUnitParameterFlag_OmitFromPresets, @backingInt(au.AudioUnitParameterOptions{ .omit_from_presets = true }));
+    abi.assertEqual(c.kAudioUnitParameterFlag_PlotHistory, @backingInt(au.AudioUnitParameterOptions{ .plot_history = true }));
+    abi.assertEqual(c.kAudioUnitParameterFlag_MeterReadOnly, @backingInt(au.AudioUnitParameterOptions{ .meter_read_only = true }));
+    abi.assertEqual(c.kAudioUnitParameterFlag_DisplayMask, @backingInt(au.AudioUnitParameterOptions{ .display = @fromBackingInt(7), .display_logarithmic = true }));
+    abi.assertEqual(c.kAudioUnitParameterFlag_DisplaySquareRoot, @backingInt(au.AudioUnitParameterOptions{ .display = .square_root }));
+    abi.assertEqual(c.kAudioUnitParameterFlag_DisplaySquared, @backingInt(au.AudioUnitParameterOptions{ .display = .squared }));
+    abi.assertEqual(c.kAudioUnitParameterFlag_DisplayCubed, @backingInt(au.AudioUnitParameterOptions{ .display = .cubed }));
+    abi.assertEqual(c.kAudioUnitParameterFlag_DisplayCubeRoot, @backingInt(au.AudioUnitParameterOptions{ .display = .cube_root }));
+    abi.assertEqual(c.kAudioUnitParameterFlag_DisplayExponential, @backingInt(au.AudioUnitParameterOptions{ .display = .exponential }));
+    abi.assertEqual(c.kAudioUnitParameterFlag_HasClump, @backingInt(au.AudioUnitParameterOptions{ .has_clump = true }));
+    abi.assertEqual(c.kAudioUnitParameterFlag_ValuesHaveStrings, @backingInt(au.AudioUnitParameterOptions{ .values_have_strings = true }));
+    abi.assertEqual(c.kAudioUnitParameterFlag_DisplayLogarithmic, @backingInt(au.AudioUnitParameterOptions{ .display_logarithmic = true }));
+    abi.assertEqual(c.kAudioUnitParameterFlag_IsHighResolution, @backingInt(au.AudioUnitParameterOptions{ .is_high_resolution = true }));
+    abi.assertEqual(c.kAudioUnitParameterFlag_NonRealTime, @backingInt(au.AudioUnitParameterOptions{ .non_real_time = true }));
+    abi.assertEqual(c.kAudioUnitParameterFlag_CanRamp, @backingInt(au.AudioUnitParameterOptions{ .can_ramp = true }));
+    abi.assertEqual(c.kAudioUnitParameterFlag_ExpertMode, @backingInt(au.AudioUnitParameterOptions{ .expert_mode = true }));
+    abi.assertEqual(c.kAudioUnitParameterFlag_HasCFNameString, @backingInt(au.AudioUnitParameterOptions{ .has_cf_name_string = true }));
+    abi.assertEqual(c.kAudioUnitParameterFlag_IsGlobalMeta, @backingInt(au.AudioUnitParameterOptions{ .is_global_meta = true }));
+    abi.assertEqual(c.kAudioUnitParameterFlag_IsElementMeta, @backingInt(au.AudioUnitParameterOptions{ .is_element_meta = true }));
+    abi.assertEqual(c.kAudioUnitParameterFlag_IsReadable, @backingInt(au.AudioUnitParameterOptions{ .is_readable = true }));
+    abi.assertEqual(c.kAudioUnitParameterFlag_IsWritable, @backingInt(au.AudioUnitParameterOptions{ .is_writable = true }));
+
+    abi.assertCompatible(c.AudioUnitParameterInfo, au.AudioUnitParameterInfo);
+
+    abi.assertEqual(c.kAudioUnitClumpID_System, au.audio_unit_clump_id.system);
+
+    abi.assertEqual(c.kAudioUnitParameterName_Full, au.audio_unit_parameter_name.full);
+
+    abi.assertCompatible(c.AudioUnitParameterNameInfo, au.AudioUnitParameterNameInfo);
+    abi.assertCompatible(c.AudioUnitParameterIDName, au.AudioUnitParameterIDName);
+    abi.assertCompatible(c.AudioUnitParameterStringFromValue, au.AudioUnitParameterStringFromValue);
+    abi.assertCompatible(c.AudioUnitParameterValueFromString, au.AudioUnitParameterValueFromString);
+
+    abi.assertEnum(c.AudioUnitRemoteControlEvent, au.AudioUnitRemoteControlEvent, .{
+        .toggle_play_pause = c.kAudioUnitRemoteControlEvent_TogglePlayPause,
+        .toggle_record = c.kAudioUnitRemoteControlEvent_ToggleRecord,
+        .rewind = c.kAudioUnitRemoteControlEvent_Rewind,
+    });
 
     abi.assertEqualStrings(c.kAudioUnitConfigurationInfo_HasCustomView, au.audio_unit_configuration_info.has_custom_view);
     abi.assertEqualStrings(c.kAudioUnitConfigurationInfo_ChannelConfigurations, au.audio_unit_configuration_info.channel_configurations);
@@ -53,4 +126,14 @@ comptime {
     abi.assertEqualStrings(c.kAudioUnitConfigurationInfo_MIDIProtocol, au.audio_unit_configuration_info.midi_protocol);
     abi.assertEqualStrings(c.kAudioUnitConfigurationInfo_MigrateFromPlugin, au.audio_unit_configuration_info.migrate_from_plugin);
     abi.assertEqualStrings(c.kAudioUnitConfigurationInfo_AvailableArchitectures, au.audio_unit_configuration_info.available_architectures);
+
+    abi.assertCompatible(c.AUParameterMIDIMappingFlags, au.AUParameterMIDIMappingFlags);
+    abi.assertEqual(c.kAUParameterMIDIMapping_AnyChannelFlag, @backingInt(au.AUParameterMIDIMappingFlags{ .any_channel_flag = true }));
+    abi.assertEqual(c.kAUParameterMIDIMapping_AnyNoteFlag, @backingInt(au.AUParameterMIDIMappingFlags{ .any_note_flag = true }));
+    abi.assertEqual(c.kAUParameterMIDIMapping_SubRange, @backingInt(au.AUParameterMIDIMappingFlags{ .sub_range = true }));
+    abi.assertEqual(c.kAUParameterMIDIMapping_Toggle, @backingInt(au.AUParameterMIDIMappingFlags{ .toggle = true }));
+    abi.assertEqual(c.kAUParameterMIDIMapping_Bipolar, @backingInt(au.AUParameterMIDIMappingFlags{ .bipolar = true }));
+    abi.assertEqual(c.kAUParameterMIDIMapping_Bipolar_On, @backingInt(au.AUParameterMIDIMappingFlags{ .bipolar_on = true }));
+
+    abi.assertCompatible(c.AUParameterMIDIMapping, au.AUParameterMIDIMapping);
 }

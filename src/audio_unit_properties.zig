@@ -7,7 +7,9 @@ const MIDIPacketList = @import("core_midi.zig").MIDIPacketList;
 const os_workgroup_t = @import("os_workgroup.zig").os_workgroup_t;
 const AudioUnit = @import("au_component.zig").AudioUnit;
 const AudioUnitScope = @import("au_component.zig").AudioUnitScope;
+const AudioUnitElement = @import("au_component.zig").AudioUnitElement;
 const AudioUnitParameterID = @import("au_component.zig").AudioUnitParameterID;
+const AudioUnitParameterValue = @import("au_component.zig").AudioUnitParameterValue;
 const AURenderCallback = @import("au_component.zig").AURenderCallback;
 
 pub const au_preset_version_key = "version";
@@ -143,6 +145,11 @@ pub const AUInputSamplesInOutputCallbackStruct = extern struct {
     user_data: ?*anyopaque,
 };
 
+pub const AudioUnitParameterHistoryInfo = extern struct {
+    updates_per_second: f32,
+    history_duration_in_seconds: f32,
+};
+
 pub const AudioUnitRenderContext = extern struct {
     workgroup: ?os_workgroup_t,
     reserved: [6]u32,
@@ -153,6 +160,119 @@ pub const AURenderContextObserver = *anyopaque;
 pub const AUEventSampleTime = i64;
 
 pub const AUMIDIEventListBlock = *anyopaque;
+
+pub const AudioUnitParameterUnit = enum(u32) {
+    generic = 0,
+    indexed = 1,
+    boolean = 2,
+    percent = 3,
+    seconds = 4,
+    sample_frames = 5,
+    phase = 6,
+    rate = 7,
+    hertz = 8,
+    cents = 9,
+    relative_semi_tones = 10,
+    midi_note_number = 11,
+    midi_controller = 12,
+    decibels = 13,
+    linear_gain = 14,
+    degrees = 15,
+    equal_power_crossfade = 16,
+    mixer_fader_curve1 = 17,
+    pan = 18,
+    meters = 19,
+    absolute_cents = 20,
+    octaves = 21,
+    bpm = 22,
+    beats = 23,
+    milliseconds = 24,
+    ratio = 25,
+    custom_unit = 26,
+    midi2_controller = 27,
+    _,
+};
+
+pub const AudioUnitParameterOptions = bitpack struct(u32) {
+    _0: u4 = 0,
+    cf_name_release: bool = false,
+    _5: u8 = 0,
+    omit_from_presets: bool = false,
+    plot_history: bool = false,
+    meter_read_only: bool = false,
+    display: Display = @fromBackingInt(0),
+    _19: u1 = 0,
+    has_clump: bool = false,
+    values_have_strings: bool = false,
+    display_logarithmic: bool = false,
+    is_high_resolution: bool = false,
+    non_real_time: bool = false,
+    can_ramp: bool = false,
+    expert_mode: bool = false,
+    has_cf_name_string: bool = false,
+    is_global_meta: bool = false,
+    is_element_meta: bool = false,
+    is_readable: bool = false,
+    is_writable: bool = false,
+
+    pub const Display = enum(u3) {
+        square_root = 1,
+        squared = 2,
+        cubed = 3,
+        cube_root = 4,
+        exponential = 5,
+        _,
+    };
+};
+
+pub const AudioUnitParameterInfo = extern struct {
+    name: [52]u8,
+    unit_name: ?CFStringRef,
+    clump_id: u32,
+    cf_name_string: ?CFStringRef,
+    unit: AudioUnitParameterUnit,
+    min_value: AudioUnitParameterValue,
+    max_value: AudioUnitParameterValue,
+    default_value: AudioUnitParameterValue,
+    flags: AudioUnitParameterOptions,
+};
+
+pub const audio_unit_clump_id = struct {
+    pub const system: u32 = 0;
+};
+
+pub const audio_unit_parameter_name = struct {
+    pub const full: i32 = -1;
+};
+
+pub const AudioUnitParameterNameInfo = extern struct {
+    in_id: AudioUnitParameterID,
+    in_desired_length: i32,
+    out_name: ?CFStringRef,
+};
+
+pub const AudioUnitParameterIDName = AudioUnitParameterNameInfo;
+
+pub const AudioUnitParameterStringFromValue = extern struct {
+    in_param_id: AudioUnitParameterID,
+    in_value: ?*const AudioUnitParameterValue,
+    out_string: ?CFStringRef,
+};
+
+pub const AudioUnitParameterValueFromString = extern struct {
+    in_param_id: AudioUnitParameterID,
+    in_string: CFStringRef,
+    out_value: AudioUnitParameterValue,
+};
+
+pub const AudioUnitRemoteControlEvent = enum(u32) {
+    toggle_play_pause = 1,
+    toggle_record = 2,
+    rewind = 3,
+    _,
+};
+
+pub const AudioUnitRemoteControlEventListener = *anyopaque;
 
 pub const audio_unit_configuration_info = struct {
     pub const has_custom_view = "HasCustomView";
@@ -165,4 +285,28 @@ pub const audio_unit_configuration_info = struct {
     pub const midi_protocol = "MIDIProtocol";
     pub const migrate_from_plugin = "MigrateFromPlugin";
     pub const available_architectures = "AvailableArchitectures";
+};
+
+pub const AUParameterMIDIMappingFlags = bitpack struct(u32) {
+    any_channel_flag: bool = false,
+    any_note_flag: bool = false,
+    sub_range: bool = false,
+    toggle: bool = false,
+    bipolar: bool = false,
+    bipolar_on: bool = false,
+    _: u26 = 0,
+};
+
+pub const AUParameterMIDIMapping = extern struct {
+    scope: AudioUnitScope,
+    element: AudioUnitElement,
+    parameter_id: AudioUnitParameterID,
+    flags: AUParameterMIDIMappingFlags,
+    sub_range_min: AudioUnitParameterValue,
+    sub_range_max: AudioUnitParameterValue,
+    status: u8,
+    data1: u8,
+    reserved1: u8,
+    reserved2: u8,
+    reserved3: u32,
 };
