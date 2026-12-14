@@ -2,6 +2,9 @@ const OSStatus = @import("mac_types.zig").OSStatus;
 const Boolean = @import("mac_types.zig").Boolean;
 const CFStringRef = @import("core_foundation.zig").CFStringRef;
 const CFURLRef = @import("core_foundation.zig").CFURLRef;
+const AudioTimeStamp = @import("core_audio_base_types.zig").AudioTimeStamp;
+const MIDIPacketList = @import("core_midi.zig").MIDIPacketList;
+const os_workgroup_t = @import("os_workgroup.zig").os_workgroup_t;
 const AudioUnit = @import("au_component.zig").AudioUnit;
 const AudioUnitScope = @import("au_component.zig").AudioUnitScope;
 const AudioUnitParameterID = @import("au_component.zig").AudioUnitParameterID;
@@ -117,6 +120,39 @@ pub const AUHostVersionIdentifier = extern struct {
     host_name: CFStringRef,
     host_version: u32,
 };
+
+pub const AUMIDIOutputCallbackStruct = extern struct {
+    midi_output_callback: ?*const fn (
+        user_data: ?*anyopaque,
+        time_stamp: *const AudioTimeStamp,
+        midi_out_num: u32,
+        pktlist: *const MIDIPacketList,
+    ) callconv(.c) OSStatus,
+
+    user_data: ?*anyopaque,
+};
+
+pub const AUInputSamplesInOutputCallbackStruct = extern struct {
+    input_to_output_callback: ?*const fn (
+        in_ref_con: ?*anyopaque,
+        in_output_time_stamp: *const AudioTimeStamp,
+        in_input_sample: f64,
+        in_number_input_samples: f64,
+    ) callconv(.c) void,
+
+    user_data: ?*anyopaque,
+};
+
+pub const AudioUnitRenderContext = extern struct {
+    workgroup: ?os_workgroup_t,
+    reserved: [6]u32,
+};
+
+pub const AURenderContextObserver = *anyopaque;
+
+pub const AUEventSampleTime = i64;
+
+pub const AUMIDIEventListBlock = *anyopaque;
 
 pub const audio_unit_configuration_info = struct {
     pub const has_custom_view = "HasCustomView";

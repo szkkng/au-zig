@@ -201,13 +201,6 @@ pub const AudioUnitPropertyListenerProc = *const fn (
     in_element: AudioUnitElement,
 ) callconv(.c) void;
 
-pub const AUInputSamplesInOutputCallback = *const fn (
-    in_ref_con: ?*anyopaque,
-    in_output_time_stamp: *const AudioTimeStamp,
-    in_input_sample: f64,
-    in_number_input_samples: f64,
-) callconv(.c) void;
-
 pub extern fn AudioUnitInitialize(in_unit: AudioUnit) OSStatus;
 
 pub extern fn AudioUnitUninitialize(in_unit: AudioUnit) OSStatus;

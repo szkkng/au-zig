@@ -144,7 +144,6 @@ comptime {
 
     abi.assertCompatible(c.AURenderCallback, au.AURenderCallback);
     abi.assertCompatible(c.AudioUnitPropertyListenerProc, au.AudioUnitPropertyListenerProc);
-    abi.assertCompatible(c.AUInputSamplesInOutputCallback, au.AUInputSamplesInOutputCallback);
 
     abi.assertCompatible(@TypeOf(c.kAudioComponentRegistrationsChangedNotification), @TypeOf(au.kAudioComponentRegistrationsChangedNotification));
     abi.assertCompatible(@TypeOf(c.kAudioComponentInstanceInvalidationNotification), @TypeOf(au.kAudioComponentInstanceInvalidationNotification));

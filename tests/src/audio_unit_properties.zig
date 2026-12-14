@@ -38,6 +38,10 @@ comptime {
     abi.assertCompatible(c.AUDependentParameter, au.AUDependentParameter);
     abi.assertCompatible(c.AudioUnitCocoaViewInfo, au.AudioUnitCocoaViewInfo);
     abi.assertCompatible(c.AUHostVersionIdentifier, au.AUHostVersionIdentifier);
+    abi.assertCompatible(c.AUMIDIOutputCallbackStruct, au.AUMIDIOutputCallbackStruct);
+    abi.assertCompatible(c.AUInputSamplesInOutputCallbackStruct, au.AUInputSamplesInOutputCallbackStruct);
+    abi.assertCompatible(c.AudioUnitRenderContext, au.AudioUnitRenderContext);
+    abi.assertCompatible(c.AUEventSampleTime, au.AUEventSampleTime);
 
     abi.assertEqualStrings(c.kAudioUnitConfigurationInfo_HasCustomView, au.audio_unit_configuration_info.has_custom_view);
     abi.assertEqualStrings(c.kAudioUnitConfigurationInfo_ChannelConfigurations, au.audio_unit_configuration_info.channel_configurations);

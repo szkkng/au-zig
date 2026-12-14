@@ -40,6 +40,9 @@ pub const MIDIEventList = core_midi.MIDIEventList;
 pub const MIDIPacket = core_midi.MIDIPacket;
 pub const MIDIPacketList = core_midi.MIDIPacketList;
 
+const os_workgroup = @import("os_workgroup.zig");
+pub const os_workgroup_t = os_workgroup.os_workgroup_t;
+
 const audio_component = @import("audio_component.zig");
 pub const AudioComponentFlags = audio_component.AudioComponentFlags;
 pub const AudioComponentInstantiationOptions = audio_component.AudioComponentInstantiationOptions;
@@ -82,7 +85,6 @@ pub const AudioUnitParameter = au_component.AudioUnitParameter;
 pub const AudioUnitProperty = au_component.AudioUnitProperty;
 pub const AURenderCallback = au_component.AURenderCallback;
 pub const AudioUnitPropertyListenerProc = au_component.AudioUnitPropertyListenerProc;
-pub const AUInputSamplesInOutputCallback = au_component.AUInputSamplesInOutputCallback;
 pub extern const kAudioComponentRegistrationsChangedNotification: CFStringRef;
 pub extern const kAudioComponentInstanceInvalidationNotification: CFStringRef;
 pub const AudioUnitInitialize = au_component.AudioUnitInitialize;
@@ -169,4 +171,10 @@ pub const HostCallbackInfo = audio_unit_properties.HostCallbackInfo;
 pub const AUDependentParameter = audio_unit_properties.AUDependentParameter;
 pub const AudioUnitCocoaViewInfo = audio_unit_properties.AudioUnitCocoaViewInfo;
 pub const AUHostVersionIdentifier = audio_unit_properties.AUHostVersionIdentifier;
+pub const AUMIDIOutputCallbackStruct = audio_unit_properties.AUMIDIOutputCallbackStruct;
+pub const AUInputSamplesInOutputCallbackStruct = audio_unit_properties.AUInputSamplesInOutputCallbackStruct;
+pub const AudioUnitRenderContext = audio_unit_properties.AudioUnitRenderContext;
+pub const AURenderContextObserver = audio_unit_properties.AURenderContextObserver;
+pub const AUEventSampleTime = audio_unit_properties.AUEventSampleTime;
+pub const AUMIDIEventListBlock = audio_unit_properties.AUMIDIEventListBlock;
 pub const audio_unit_configuration_info = audio_unit_properties.audio_unit_configuration_info;
