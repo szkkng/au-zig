@@ -7,4 +7,5 @@ comptime {
     _ = @import("audio_component.zig");
     _ = @import("au_component.zig");
     _ = @import("audio_unit_properties.zig");
+    _ = @import("music_device.zig");
 }
