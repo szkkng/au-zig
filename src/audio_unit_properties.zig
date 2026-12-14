@@ -224,6 +224,16 @@ pub const AudioUnitParameterOptions = bitpack struct(u32) {
         exponential = 5,
         _,
     };
+
+    const display_mask: u32 = (7 << 16) | (1 << 22);
+
+    pub fn getDisplayType(self: AudioUnitParameterOptions) AudioUnitParameterOptions {
+        return @fromBackingInt(@backingInt(self) & display_mask);
+    }
+
+    pub fn setDisplayType(self: AudioUnitParameterOptions, display_type: AudioUnitParameterOptions) AudioUnitParameterOptions {
+        return @fromBackingInt((@backingInt(self) & ~display_mask) | @backingInt(display_type));
+    }
 };
 
 pub const AudioUnitParameterInfo = extern struct {

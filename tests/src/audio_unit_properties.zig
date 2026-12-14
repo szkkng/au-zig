@@ -103,6 +103,25 @@ comptime {
 
     abi.assertEqual(c.kAudioUnitClumpID_System, au.audio_unit_clump_id.system);
 
+    const display_types = [_]au.AudioUnitParameterOptions{
+        .{},
+        .{ .display = .square_root },
+        .{ .display = .squared },
+        .{ .display = .cubed },
+        .{ .display = .cube_root },
+        .{ .display = .exponential },
+        .{ .display_logarithmic = true },
+    };
+    for (display_types) |display_type| {
+        var flags = display_type;
+        flags.has_clump = true;
+        flags.is_writable = true;
+        abi.assertEqual(c.GetAudioUnitParameterDisplayType(@backingInt(flags)), @backingInt(flags.getDisplayType()));
+        for (display_types) |new_type| {
+            abi.assertEqual(c.SetAudioUnitParameterDisplayType(@backingInt(flags), @backingInt(new_type)), @backingInt(flags.setDisplayType(new_type)));
+        }
+    }
+
     abi.assertEqual(c.kAudioUnitParameterName_Full, au.audio_unit_parameter_name.full);
 
     abi.assertCompatible(c.AudioUnitParameterNameInfo, au.AudioUnitParameterNameInfo);
