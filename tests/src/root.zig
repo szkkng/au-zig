@@ -9,4 +9,5 @@ comptime {
     _ = @import("audio_unit_properties.zig");
     _ = @import("music_device.zig");
     _ = @import("audio_unit_parameters.zig");
+    _ = @import("audio_output_unit.zig");
 }

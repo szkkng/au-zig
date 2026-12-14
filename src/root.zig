@@ -234,3 +234,12 @@ pub const MusicDeviceReleaseInstrument = music_device.MusicDeviceReleaseInstrume
 const audio_unit_parameters = @import("audio_unit_parameters.zig");
 pub const au_group_parameter_id = audio_unit_parameters.au_group_parameter_id;
 pub const panner_param = audio_unit_parameters.panner_param;
+
+const audio_output_unit = @import("audio_output_unit.zig");
+pub const AudioOutputUnitStart = audio_output_unit.AudioOutputUnitStart;
+pub const AudioOutputUnitStop = audio_output_unit.AudioOutputUnitStop;
+pub const audio_output_unit_range = audio_output_unit.audio_output_unit_range;
+pub const audio_output_unit_start_select = audio_output_unit.audio_output_unit_start_select;
+pub const audio_output_unit_stop_select = audio_output_unit.audio_output_unit_stop_select;
+pub const AudioOutputUnitStartProc = audio_output_unit.AudioOutputUnitStartProc;
+pub const AudioOutputUnitStopProc = audio_output_unit.AudioOutputUnitStopProc;
