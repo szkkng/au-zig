@@ -230,3 +230,7 @@ pub const MusicDeviceStartNoteProc = music_device.MusicDeviceStartNoteProc;
 pub const MusicDeviceStopNoteProc = music_device.MusicDeviceStopNoteProc;
 pub const MusicDevicePrepareInstrument = music_device.MusicDevicePrepareInstrument;
 pub const MusicDeviceReleaseInstrument = music_device.MusicDeviceReleaseInstrument;
+
+const audio_unit_parameters = @import("audio_unit_parameters.zig");
+pub const au_group_parameter_id = audio_unit_parameters.au_group_parameter_id;
+pub const panner_param = audio_unit_parameters.panner_param;
