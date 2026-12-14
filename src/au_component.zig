@@ -373,20 +373,20 @@ pub const AudioUnitSetPropertyProc = *const fn (
 pub const AudioUnitAddPropertyListenerProc = *const fn (
     self: *anyopaque,
     prop: AudioUnitPropertyID,
-    proc: ?AudioUnitPropertyListenerProc,
+    proc: AudioUnitPropertyListenerProc,
     user_data: ?*anyopaque,
 ) callconv(.c) OSStatus;
 
 pub const AudioUnitRemovePropertyListenerProc = *const fn (
     self: *anyopaque,
     prop: AudioUnitPropertyID,
-    proc: ?AudioUnitPropertyListenerProc,
+    proc: AudioUnitPropertyListenerProc,
 ) callconv(.c) OSStatus;
 
 pub const AudioUnitRemovePropertyListenerWithUserDataProc = *const fn (
     self: *anyopaque,
     prop: AudioUnitPropertyID,
-    proc: ?AudioUnitPropertyListenerProc,
+    proc: AudioUnitPropertyListenerProc,
     user_data: ?*anyopaque,
 ) callconv(.c) OSStatus;
 
@@ -398,7 +398,7 @@ pub const AudioUnitAddRenderNotifyProc = *const fn (
 
 pub const AudioUnitRemoveRenderNotifyProc = *const fn (
     self: *anyopaque,
-    proc: ?AURenderCallback,
+    proc: AURenderCallback,
     user_data: ?*anyopaque,
 ) callconv(.c) OSStatus;
 
@@ -420,11 +420,11 @@ pub const AudioUnitComplexRenderProc = *const fn (
     in_time_stamp: ?*const AudioTimeStamp,
     in_output_bus_number: u32,
     in_number_of_packets: u32,
-    out_number_of_packets: ?*u32,
-    out_packet_descriptions: ?[*]AudioStreamPacketDescription,
+    out_number_of_packets: *u32,
+    out_packet_descriptions: [*]AudioStreamPacketDescription,
     io_data: ?*AudioBufferList,
-    out_metadata: ?*anyopaque,
-    out_metadata_byte_size: ?*u32,
+    out_metadata: *anyopaque,
+    out_metadata_byte_size: *u32,
 ) callconv(.c) OSStatus;
 
 pub const AudioUnitProcessProc = *const fn (
