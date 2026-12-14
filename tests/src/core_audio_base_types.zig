@@ -68,6 +68,7 @@ comptime {
     abi.assertEqual(c.kLinearPCMFormatFlagIsNonMixable, @backingInt(au.AudioFormatFlags{ .is_non_mixable = true }));
     abi.assertEqual(c.kLinearPCMFormatFlagsSampleFractionShift, @bitOffsetOf(au.AudioFormatFlags, "sample_fraction"));
     abi.assertEqual(c.kLinearPCMFormatFlagsSampleFractionMask, @backingInt(au.AudioFormatFlags{ .sample_fraction = 0x3F }));
+    abi.assertEqual(@popCount(c.kLinearPCMFormatFlagsSampleFractionMask), @bitSizeOf(@FieldType(au.AudioFormatFlags, "sample_fraction")));
     abi.assertEqual(c.kLinearPCMFormatFlagsAreAllClear, @backingInt(au.AudioFormatFlags{ .are_all_clear = true }));
     abi.assertEqual(c.kAppleLosslessFormatFlag_16BitSourceData, @backingInt(au.AudioFormatFlags.apple_lossless_16_bit_source_data));
     abi.assertEqual(c.kAppleLosslessFormatFlag_20BitSourceData, @backingInt(au.AudioFormatFlags.apple_lossless_20_bit_source_data));

@@ -81,6 +81,8 @@ comptime {
     abi.assertEqual(c.kAudioUnitParameterFlag_PlotHistory, @backingInt(au.AudioUnitParameterOptions{ .plot_history = true }));
     abi.assertEqual(c.kAudioUnitParameterFlag_MeterReadOnly, @backingInt(au.AudioUnitParameterOptions{ .meter_read_only = true }));
     abi.assertEqual(c.kAudioUnitParameterFlag_DisplayMask, @backingInt(au.AudioUnitParameterOptions{ .display = @fromBackingInt(7), .display_logarithmic = true }));
+    const display_scale_mask = c.kAudioUnitParameterFlag_DisplayMask & ~c.kAudioUnitParameterFlag_DisplayLogarithmic;
+    abi.assertEqual(@popCount(display_scale_mask), @bitSizeOf(@FieldType(au.AudioUnitParameterOptions, "display")));
     abi.assertEqual(c.kAudioUnitParameterFlag_DisplaySquareRoot, @backingInt(au.AudioUnitParameterOptions{ .display = .square_root }));
     abi.assertEqual(c.kAudioUnitParameterFlag_DisplaySquared, @backingInt(au.AudioUnitParameterOptions{ .display = .squared }));
     abi.assertEqual(c.kAudioUnitParameterFlag_DisplayCubed, @backingInt(au.AudioUnitParameterOptions{ .display = .cubed }));
