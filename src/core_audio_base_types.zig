@@ -1,3 +1,4 @@
+const OSType = @import("mac_types.zig").OSType;
 const fourCharCode = @import("mac_types.zig").fourCharCode;
 
 pub const AudioBuffer = extern struct {
@@ -153,6 +154,12 @@ pub const AudioTimeStamp = extern struct {
     smpte_time: SMPTETime,
     flags: AudioTimeStampFlags,
     reserved: u32,
+};
+
+pub const AudioClassDescription = extern struct {
+    type: OSType,
+    sub_type: OSType,
+    manufacturer: OSType,
 };
 
 pub const AudioChannelLabel = enum(u32) {

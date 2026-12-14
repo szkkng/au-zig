@@ -113,6 +113,7 @@ comptime {
     abi.assertEqual(c.kAudioTimeStampSampleHostTimeValid, @backingInt(au.AudioTimeStampFlags.sample_host_time_valid));
 
     abi.assertCompatible(c.AudioTimeStamp, au.AudioTimeStamp);
+    abi.assertCompatible(c.AudioClassDescription, au.AudioClassDescription);
 
     abi.assertEnum(c.AudioChannelLabel, au.AudioChannelLabel, .{
         .unknown = c.kAudioChannelLabel_Unknown,

@@ -3,6 +3,7 @@ const Boolean = @import("mac_types.zig").Boolean;
 const CFStringRef = @import("core_foundation.zig").CFStringRef;
 const CFURLRef = @import("core_foundation.zig").CFURLRef;
 const AudioTimeStamp = @import("core_audio_base_types.zig").AudioTimeStamp;
+const AudioClassDescription = @import("core_audio_base_types.zig").AudioClassDescription;
 const MIDIPacketList = @import("core_midi.zig").MIDIPacketList;
 const os_workgroup_t = @import("os_workgroup.zig").os_workgroup_t;
 const AudioUnit = @import("au_component.zig").AudioUnit;
@@ -309,4 +310,61 @@ pub const AUParameterMIDIMapping = extern struct {
     reserved1: u8,
     reserved2: u8,
     reserved3: u32,
+};
+
+pub const music_device_sample_frame_mask = struct {
+    pub const sample_offset: u32 = 0xFFFFFF;
+    pub const is_scheduled: u32 = 0x01000000;
+};
+
+pub const OfflinePreflight = enum(u32) {
+    not_required = 0,
+    optional = 1,
+    required = 2,
+    _,
+};
+
+pub const AUDistanceAttenuationData = extern struct {
+    in_number_of_pairs: u32,
+    pairs: [1]extern struct {
+        in_distance: f32,
+        out_gain: f32,
+    },
+};
+
+pub const OtherPluginFormat = enum(u32) {
+    undefined = 0,
+    mas = 1,
+    vst = 2,
+    au = 3,
+    _,
+};
+
+pub const AudioUnitOtherPluginDesc = extern struct {
+    format: OtherPluginFormat,
+    plugin: AudioClassDescription,
+};
+
+pub const AudioUnitParameterValueTranslation = extern struct {
+    other_desc: AudioUnitOtherPluginDesc,
+    other_param_id: u32,
+    other_value: f32,
+    au_param_id: AudioUnitParameterID,
+    au_value: AudioUnitParameterValue,
+};
+
+pub const AudioUnitPresetMAS_SettingData = extern struct {
+    is_stock_setting: u32,
+    setting_id: u32,
+    data_len: u32,
+    data: [1]u8,
+};
+
+pub const AudioUnitPresetMAS_Settings = extern struct {
+    manufacturer_id: u32,
+    effect_id: u32,
+    variant_id: u32,
+    settings_version: u32,
+    number_of_settings: u32,
+    settings: [1]AudioUnitPresetMAS_SettingData,
 };

@@ -136,4 +136,27 @@ comptime {
     abi.assertEqual(c.kAUParameterMIDIMapping_Bipolar_On, @backingInt(au.AUParameterMIDIMappingFlags{ .bipolar_on = true }));
 
     abi.assertCompatible(c.AUParameterMIDIMapping, au.AUParameterMIDIMapping);
+
+    abi.assertEqual(c.kMusicDeviceSampleFrameMask_SampleOffset, au.music_device_sample_frame_mask.sample_offset);
+    abi.assertEqual(c.kMusicDeviceSampleFrameMask_IsScheduled, au.music_device_sample_frame_mask.is_scheduled);
+
+    abi.assertEnum(c.UInt32, au.OfflinePreflight, .{
+        .not_required = c.kOfflinePreflight_NotRequired,
+        .optional = c.kOfflinePreflight_Optional,
+        .required = c.kOfflinePreflight_Required,
+    });
+
+    abi.assertCompatible(c.AUDistanceAttenuationData, au.AUDistanceAttenuationData);
+
+    abi.assertEnum(c.UInt32, au.OtherPluginFormat, .{
+        .undefined = c.kOtherPluginFormat_Undefined,
+        .mas = c.kOtherPluginFormat_kMAS,
+        .vst = c.kOtherPluginFormat_kVST,
+        .au = c.kOtherPluginFormat_AU,
+    });
+
+    abi.assertCompatible(c.AudioUnitOtherPluginDesc, au.AudioUnitOtherPluginDesc);
+    abi.assertCompatible(c.AudioUnitParameterValueTranslation, au.AudioUnitParameterValueTranslation);
+    abi.assertCompatible(c.AudioUnitPresetMAS_SettingData, au.AudioUnitPresetMAS_SettingData);
+    abi.assertCompatible(c.AudioUnitPresetMAS_Settings, au.AudioUnitPresetMAS_Settings);
 }
