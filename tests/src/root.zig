@@ -2,6 +2,7 @@ comptime {
     _ = @import("mac_types.zig");
     _ = @import("core_foundation.zig");
     _ = @import("core_audio_base_types.zig");
+    _ = @import("audio_file.zig");
     _ = @import("core_midi.zig");
     _ = @import("os_workgroup.zig");
     _ = @import("dispatch.zig");

@@ -54,6 +54,8 @@ comptime {
 
         .audio_unit_err_illegal_instrument = c.kAudioUnitErr_IllegalInstrument,
         .audio_unit_err_instrument_type_not_found = c.kAudioUnitErr_InstrumentTypeNotFound,
+
+        .au_voice_io_err_unexpected_number_of_input_channels = c.kAUVoiceIOErr_UnexpectedNumberOfInputChannels,
     });
     abi.assertCompatible(c.FourCharCode, au.FourCharCode);
     abi.assertCompatible(c.OSType, au.OSType);

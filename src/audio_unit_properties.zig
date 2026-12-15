@@ -3,6 +3,8 @@ const Boolean = @import("mac_types.zig").Boolean;
 const fourCharCode = @import("mac_types.zig").fourCharCode;
 const CFStringRef = @import("core_foundation.zig").CFStringRef;
 const CFURLRef = @import("core_foundation.zig").CFURLRef;
+const AudioBufferList = @import("core_audio_base_types.zig").AudioBufferList;
+const AudioFileID = @import("audio_file.zig").AudioFileID;
 const AudioTimeStamp = @import("core_audio_base_types.zig").AudioTimeStamp;
 const AudioClassDescription = @import("core_audio_base_types.zig").AudioClassDescription;
 const MIDIPacketList = @import("core_midi.zig").MIDIPacketList;
@@ -385,6 +387,249 @@ pub const AudioUnitPresetMAS_Settings = extern struct {
     settings: [1]AudioUnitPresetMAS_SettingData,
 };
 
+pub const audio_unit_sample_rate_converter_complexity = struct {
+    pub const linear = fourCharCode("line");
+    pub const normal = fourCharCode("norm");
+    pub const mastering = fourCharCode("bats");
+};
+
+pub const AudioOutputUnitMIDICallbacks = extern struct {
+    user_data: ?*anyopaque,
+
+    midi_event_proc: *const fn (
+        user_data: ?*anyopaque,
+        in_status: u32,
+        in_data1: u32,
+        in_data2: u32,
+        in_offset_sample_frame: u32,
+    ) callconv(.c) void,
+
+    midi_sys_ex_proc: *const fn (
+        user_data: ?*anyopaque,
+        in_data: [*]const u8,
+        in_length: u32,
+    ) callconv(.c) void,
+};
+
+pub const AudioOutputUnitStartAtTimeParams = extern struct {
+    timestamp: AudioTimeStamp,
+    flags: u32,
+};
+
+pub const AUVoiceIOSpeechActivityEvent = enum(u32) {
+    has_started = 0,
+    has_ended = 1,
+    _,
+};
+
+pub const AUVoiceIOMutedSpeechActivityEventListener = *anyopaque;
+
+pub const AUVoiceIOOtherAudioDuckingLevel = enum(u32) {
+    default = 0,
+    min = 10,
+    mid = 20,
+    max = 30,
+    _,
+};
+
+pub const AUVoiceIOOtherAudioDuckingConfiguration = extern struct {
+    enable_advanced_ducking: Boolean,
+    ducking_level: AUVoiceIOOtherAudioDuckingLevel,
+};
+
+pub const AudioUnitMeterClipping = extern struct {
+    peak_value_since_last_call: f32,
+    saw_infinity: Boolean,
+    saw_not_a_number: Boolean,
+};
+
+pub const AUSpatializationAlgorithm = enum(u32) {
+    equal_power_panning = 0,
+    spherical_head = 1,
+    hrtf = 2,
+    sound_field = 3,
+    vector_based_panning = 4,
+    stereo_pass_through = 5,
+    hrtf_hq = 6,
+    use_output_type = 7,
+    _,
+};
+
+pub const AUSpatialMixerSourceMode = enum(u32) {
+    spatialize_if_mono = 0,
+    bypass = 1,
+    point_source = 2,
+    ambience_bed = 3,
+    _,
+};
+
+pub const AUReverbRoomType = enum(u32) {
+    small_room = 0,
+    medium_room = 1,
+    large_room = 2,
+    medium_hall = 3,
+    large_hall = 4,
+    plate = 5,
+    medium_chamber = 6,
+    large_chamber = 7,
+    cathedral = 8,
+    large_room2 = 9,
+    medium_hall2 = 10,
+    medium_hall3 = 11,
+    large_hall2 = 12,
+    _,
+};
+
+pub const AUSpatialMixerAttenuationCurve = enum(u32) {
+    power = 0,
+    exponential = 1,
+    inverse = 2,
+    linear = 3,
+    _,
+};
+
+pub const MixerDistanceParams = extern struct {
+    reference_distance: f32,
+    max_distance: f32,
+    max_attenuation: f32,
+};
+
+pub const AUSpatialMixerRenderingFlags = bitpack struct(u32) {
+    inter_aural_delay: bool = false,
+    _1: u1 = 0,
+    distance_attenuation: bool = false,
+    _: u29 = 0,
+};
+
+pub const AUSpatialMixerPersonalizedHRTFMode = enum(u32) {
+    off = 0,
+    on = 1,
+    auto = 2,
+    _,
+};
+
+pub const AUSpatialMixerOutputType = enum(u32) {
+    headphones = 1,
+    built_in_speakers = 2,
+    external_speakers = 3,
+    _,
+};
+
+pub const AUSpatialMixerPointSourceInHeadMode = enum(u32) {
+    mono = 0,
+    bypass = 1,
+    _,
+};
+
+pub const AU3DMixerRenderingFlags = bitpack struct(u32) {
+    inter_aural_delay: bool = false,
+    doppler_shift: bool = false,
+    distance_attenuation: bool = false,
+    distance_filter: bool = false,
+    distance_diffusion: bool = false,
+    linear_distance_attenuation: bool = false,
+    constant_reverb_blend: bool = false,
+    _: u25 = 0,
+};
+
+pub const AU3DMixerAttenuationCurve = enum(u32) {
+    power = 0,
+    exponential = 1,
+    inverse = 2,
+    linear = 3,
+    _,
+};
+
+pub const AUScheduledAudioSliceFlags = bitpack struct(u32) {
+    complete: bool = false,
+    began_to_render: bool = false,
+    began_to_render_late: bool = false,
+    loop: bool = false,
+    interrupt: bool = false,
+    interrupt_at_loop: bool = false,
+    _: u26 = 0,
+};
+
+pub const ScheduledAudioSliceCompletionProc = *const fn (
+    user_data: ?*anyopaque,
+    buffer_list: *ScheduledAudioSlice,
+) callconv(.c) void;
+
+pub const ScheduledAudioSlice = extern struct {
+    time_stamp: AudioTimeStamp,
+    completion_proc: ?ScheduledAudioSliceCompletionProc,
+    completion_proc_user_data: ?*anyopaque,
+    flags: AUScheduledAudioSliceFlags,
+    reserved: u32,
+    reserved2: ?*anyopaque,
+    number_frames: u32,
+    buffer_list: *AudioBufferList,
+};
+
+pub const ScheduledAudioFileRegionCompletionProc = *const fn (
+    user_data: ?*anyopaque,
+    file_region: *ScheduledAudioFileRegion,
+    result: OSStatus,
+) callconv(.c) void;
+
+pub const ScheduledAudioFileRegion = extern struct {
+    time_stamp: AudioTimeStamp,
+    completion_proc: ?ScheduledAudioFileRegionCompletionProc,
+    completion_proc_user_data: ?*anyopaque,
+    audio_file: AudioFileID,
+    loop_count: u32,
+    start_frame: i64,
+    frames_to_play: u32,
+};
+
+pub const AUSamplerInstrumentData = extern struct {
+    file_url: CFURLRef,
+    instrument_type: InstrumentType,
+    bank_msb: u8,
+    bank_lsb: u8,
+    preset_id: u8,
+};
+
+pub const InstrumentType = enum(u8) {
+    dls_preset = 1,
+    au_preset = 2,
+    audiofile = 3,
+    exs24 = 4,
+    _,
+
+    pub const sf2_preset: @This() = .dls_preset;
+};
+
+pub const au_sampler = struct {
+    pub const default_percussion_bank_msb: u8 = 0x78;
+    pub const default_melodic_bank_msb: u8 = 0x79;
+    pub const default_bank_lsb: u8 = 0x00;
+};
+
+pub const AUNetSendPresetFormat = enum(u32) {
+    pcm_float32 = 0,
+    pcm_int24 = 1,
+    pcm_int16 = 2,
+    lossless24 = 3,
+    lossless16 = 4,
+    u_law = 5,
+    ima4 = 6,
+    aac_128kbpspc = 7,
+    aac_96kbpspc = 8,
+    aac_80kbpspc = 9,
+    aac_64kbpspc = 10,
+    aac_48kbpspc = 11,
+    aac_40kbpspc = 12,
+    aac_32kbpspc = 13,
+    aac_ld_64kbpspc = 14,
+    aac_ld_48kbpspc = 15,
+    aac_ld_40kbpspc = 16,
+    aac_ld_32kbpspc = 17,
+    _,
+};
+
+pub const au_net_send_num_preset_formats: u32 = 18;
+
 pub const AUNumVersion = extern struct {
     non_rel_rev: u8,
     stage: u8,
@@ -414,4 +659,22 @@ pub const AudioUnitParameterValueName = extern struct {
     in_param_id: AudioUnitParameterID,
     in_value: ?*const f32,
     out_name: ?CFStringRef,
+};
+
+pub const SpeakerConfiguration = enum(u32) {
+    head_phones = 0,
+    stereo = 1,
+    quad = 2,
+    @"5_0" = 3,
+    _,
+
+    pub const @"5_1": @This() = .@"5_0";
+};
+
+pub const AUSamplerBankPresetData = extern struct {
+    bank_url: CFURLRef,
+    bank_msb: u8,
+    bank_lsb: u8,
+    preset_id: u8,
+    reserved: u8,
 };

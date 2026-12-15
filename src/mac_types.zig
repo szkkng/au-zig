@@ -51,6 +51,8 @@ pub const OSStatus = enum(i32) {
     audio_unit_err_illegal_instrument = -10873,
     audio_unit_err_instrument_type_not_found = -10872,
 
+    au_voice_io_err_unexpected_number_of_input_channels = -66784,
+
     _,
 
     pub const audio_no_error: @This() = .no_err;

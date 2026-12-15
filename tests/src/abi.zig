@@ -1,90 +1,78 @@
 const std = @import("std");
 
 pub fn assertCompatible(comptime CType: type, comptime ZigType: type) void {
-    if (@typeInfo(CType) == .optional) return assertCompatible(@typeInfo(CType).optional.child, ZigType);
+    comptime {
+        @setEvalBranchQuota(100_000);
+        compare(CType, ZigType, &.{});
+    }
+}
 
-    switch (@typeInfo(ZigType)) {
-        .@"enum" => |zig| {
-            if (zig.mode != .nonexhaustive) incompatible(CType, ZigType);
-            assertCompatible(CType, zig.tag_type);
-        },
-        .int => |zig| switch (@typeInfo(CType)) {
-            .int => |c| if (CType == c_char) {
-                if (ZigType != u8) incompatible(CType, ZigType);
-            } else if (c.signedness != zig.signedness or c.bits != zig.bits) incompatible(CType, ZigType),
-            else => incompatible(CType, ZigType),
-        },
-        .float => |zig| switch (@typeInfo(CType)) {
-            .float => |c| if (c.bits != zig.bits) incompatible(CType, ZigType),
-            else => incompatible(CType, ZigType),
-        },
-        .pointer => |zig| switch (@typeInfo(CType)) {
-            .pointer => |c| {
-                if (c.attrs.@"const" != zig.attrs.@"const") incompatible(CType, ZigType);
-                assertCompatible(c.child, zig.child);
-            },
-            else => incompatible(CType, ZigType),
-        },
-        .@"opaque" => {
-            if (@typeInfo(CType) != .@"opaque") incompatible(CType, ZigType);
-            if ((CType == anyopaque) != (ZigType == anyopaque)) incompatible(CType, ZigType);
-        },
-        .optional => |zig| {
-            if (@typeInfo(zig.child) != .pointer) incompatible(CType, ZigType);
-            assertCompatible(CType, zig.child);
-        },
-        .array => |zig| switch (@typeInfo(CType)) {
-            .array => |c| {
-                if (c.len != zig.len) incompatible(CType, ZigType);
-                assertCompatible(c.child, zig.child);
-            },
-            else => incompatible(CType, ZigType),
-        },
-        .@"struct" => |zig| switch (@typeInfo(CType)) {
-            .@"struct" => {
-                if (zig.layout != .@"extern") incompatible(CType, ZigType);
-                if (@sizeOf(CType) != @sizeOf(ZigType) or @alignOf(CType) != @alignOf(ZigType)) incompatible(CType, ZigType);
+const TypePair = struct { c: type, zig: type };
 
-                const c_names = std.meta.fieldNames(CType);
-                const zig_names = std.meta.fieldNames(ZigType);
-                if (c_names.len != zig_names.len) incompatible(CType, ZigType);
-
-                for (c_names, zig_names) |c_name, zig_name| {
-                    if (@offsetOf(CType, c_name) != @offsetOf(ZigType, zig_name)) incompatible(CType, ZigType);
-                    assertCompatible(@FieldType(CType, c_name), @FieldType(ZigType, zig_name));
-                }
-            },
-            .int => assertCompatible(CType, zig.backing_integer orelse incompatible(CType, ZigType)),
-            else => incompatible(CType, ZigType),
+fn compare(comptime CType: type, comptime ZigType: type, comptime parents: []const TypePair) void {
+    const c = @typeInfo(CType);
+    const zig = @typeInfo(ZigType);
+    if (c == .optional) return compare(c.optional.child, ZigType, parents);
+    switch (zig) {
+        .@"enum" => |e| {
+            if (e.mode != .nonexhaustive) incompatible(CType, ZigType);
+            return compare(CType, e.tag_type, parents);
         },
-        .@"union" => |zig| switch (@typeInfo(CType)) {
-            .@"union" => {
-                if (zig.layout != .@"extern") incompatible(CType, ZigType);
-                if (@sizeOf(CType) != @sizeOf(ZigType) or @alignOf(CType) != @alignOf(ZigType)) incompatible(CType, ZigType);
-
-                const c_names = std.meta.fieldNames(CType);
-                const zig_names = std.meta.fieldNames(ZigType);
-                if (c_names.len != zig_names.len) incompatible(CType, ZigType);
-
-                for (c_names, zig_names) |c_name, zig_name| {
-                    assertCompatible(@FieldType(CType, c_name), @FieldType(ZigType, zig_name));
-                }
-            },
-            else => incompatible(CType, ZigType),
+        .@"struct" => |s| if (s.backing_integer) |Int| return compare(CType, Int, parents),
+        .optional => |o| {
+            if (@typeInfo(o.child) != .pointer) incompatible(CType, ZigType);
+            return compare(CType, o.child, parents);
         },
-        .@"fn" => |zig| switch (@typeInfo(CType)) {
-            .@"fn" => |c| {
-                if (!std.meta.eql(c.attrs, zig.attrs)) incompatible(CType, ZigType);
-                if (c.param_types.len != zig.param_types.len) incompatible(CType, ZigType);
+        else => {},
+    }
+    if (std.meta.activeTag(c) != std.meta.activeTag(zig)) incompatible(CType, ZigType);
+    if (c != .@"fn" and c != .@"opaque") {
+        if (@sizeOf(CType) != @sizeOf(ZigType) or @alignOf(CType) != @alignOf(ZigType)) incompatible(CType, ZigType);
+    }
 
-                for (c.param_types, zig.param_types) |c_param, zig_param| {
-                    assertCompatible(c_param.?, zig_param.?);
-                }
-                assertCompatible(c.return_type.?, zig.return_type.?);
-            },
-            else => incompatible(CType, ZigType),
+    for (parents) |pair| {
+        if (pair.c == CType and pair.zig == ZigType) return;
+    }
+
+    const path = parents ++ [_]TypePair{.{ .c = CType, .zig = ZigType }};
+    switch (c) {
+        .pointer => |c_ptr| {
+            const zig_ptr = zig.pointer;
+            if (c_ptr.attrs.@"const" != zig_ptr.attrs.@"const") incompatible(CType, ZigType);
+            compare(c_ptr.child, zig_ptr.child, path);
         },
-        .void => if (CType != void) incompatible(CType, ZigType),
+        .@"fn" => |c_fn| {
+            const zig_fn = zig.@"fn";
+            if (!std.meta.eql(c_fn.attrs, zig_fn.attrs)) incompatible(CType, ZigType);
+            if (c_fn.param_types.len != zig_fn.param_types.len) incompatible(CType, ZigType);
+
+            for (c_fn.param_types, zig_fn.param_types) |c_param, zig_param| {
+                compare(c_param.?, zig_param.?, path);
+            }
+            compare(c_fn.return_type.?, zig_fn.return_type.?, path);
+        },
+        .@"struct", .@"union" => {
+            if (std.meta.containerLayout(ZigType) != .@"extern") incompatible(CType, ZigType);
+
+            const c_names = std.meta.fieldNames(CType);
+            const zig_names = std.meta.fieldNames(ZigType);
+            if (c_names.len != zig_names.len) incompatible(CType, ZigType);
+
+            for (c_names, zig_names) |c_name, zig_name| {
+                if (c == .@"struct" and @offsetOf(CType, c_name) != @offsetOf(ZigType, zig_name)) incompatible(CType, ZigType);
+                compare(@FieldType(CType, c_name), @FieldType(ZigType, zig_name), path);
+            }
+        },
+        .array => |array| {
+            if (array.len != zig.array.len) incompatible(CType, ZigType);
+            compare(array.child, zig.array.child, path);
+        },
+        .int => |int| if (CType == c_char) {
+            if (ZigType != u8) incompatible(CType, ZigType);
+        } else if (!std.meta.eql(int, zig.int)) incompatible(CType, ZigType),
+        .float => |float| if (float.bits != zig.float.bits) incompatible(CType, ZigType),
+        .@"opaque" => if ((CType == anyopaque) != (ZigType == anyopaque)) incompatible(CType, ZigType),
+        .void => {},
         else => incompatible(CType, ZigType),
     }
 }

@@ -29,6 +29,71 @@ pub const audio_unit_type = struct {
     pub const remote_music_effect = fourCharCode("aurm");
 };
 
+pub const audio_unit_manufacturer = struct {
+    pub const apple = fourCharCode("appl");
+};
+
+pub const audio_unit_sub_type = struct {
+    pub const generic_output = fourCharCode("genr");
+    pub const voice_processing_io = fourCharCode("vpio");
+    pub const hal_output = fourCharCode("ahal");
+    pub const default_output = fourCharCode("def ");
+    pub const system_output = fourCharCode("sys ");
+
+    pub const dls_synth = fourCharCode("dls ");
+    pub const sampler = fourCharCode("samp");
+    pub const midi_synth = fourCharCode("msyn");
+
+    pub const au_converter = fourCharCode("conv");
+    pub const varispeed = fourCharCode("vari");
+    pub const deferred_renderer = fourCharCode("defr");
+    pub const splitter = fourCharCode("splt");
+    pub const multi_splitter = fourCharCode("mspl");
+    pub const merger = fourCharCode("merg");
+    pub const new_time_pitch = fourCharCode("nutp");
+    pub const au_ipod_time_other = fourCharCode("ipto");
+    pub const round_trip_aac = fourCharCode("raac");
+    pub const au_audio_mix = fourCharCode("amix");
+    pub const time_pitch = fourCharCode("tmpt");
+
+    pub const peak_limiter = fourCharCode("lmtr");
+    pub const dynamics_processor = fourCharCode("dcmp");
+    pub const low_pass_filter = fourCharCode("lpas");
+    pub const high_pass_filter = fourCharCode("hpas");
+    pub const band_pass_filter = fourCharCode("bpas");
+    pub const high_shelf_filter = fourCharCode("hshf");
+    pub const low_shelf_filter = fourCharCode("lshf");
+    pub const parametric_eq = fourCharCode("pmeq");
+    pub const distortion = fourCharCode("dist");
+    pub const delay = fourCharCode("dely");
+    pub const sample_delay = fourCharCode("sdly");
+    pub const n_band_eq = fourCharCode("nbeq");
+    pub const reverb2 = fourCharCode("rvb2");
+    pub const au_sound_isolation = fourCharCode("vois");
+    pub const graphic_eq = fourCharCode("greq");
+    pub const multi_band_compressor = fourCharCode("mcmp");
+    pub const matrix_reverb = fourCharCode("mrev");
+    pub const pitch = fourCharCode("tmpt");
+    pub const au_filter = fourCharCode("filt");
+    pub const net_send = fourCharCode("nsnd");
+    pub const roger_beep = fourCharCode("rogr");
+
+    pub const multi_channel_mixer = fourCharCode("mcmx");
+    pub const matrix_mixer = fourCharCode("mxmx");
+    pub const spatial_mixer = fourCharCode("3dem");
+    pub const stereo_mixer = fourCharCode("smxr");
+    pub const @"3d_mixer" = fourCharCode("3dmx");
+
+    pub const spherical_head_panner = fourCharCode("sphr");
+    pub const vector_panner = fourCharCode("vbas");
+    pub const sound_field_panner = fourCharCode("ambi");
+    pub const hrtf_panner = fourCharCode("hrtf");
+
+    pub const net_receive = fourCharCode("nrcv");
+    pub const scheduled_sound_player = fourCharCode("sspl");
+    pub const audio_file_player = fourCharCode("afpl");
+};
+
 pub const AudioUnitRenderActionFlags = bitpack struct(u32) {
     _0: u2 = 0,
     pre_render: bool = false,
@@ -125,17 +190,120 @@ pub const AudioUnitPropertyID = enum(u32) {
     migrate_from_plugin = 4000,
     migrate_old_automation = 4001,
 
+    sample_rate_converter_complexity = 3014,
+
+    output_current_device = 2000,
+    output_is_running = 2001,
+    output_channel_map = 2002,
+    output_enable_io = 2003,
+    output_start_time = 2004,
+    output_set_input_callback = 2005,
+    output_has_io = 2006,
+    output_start_timestamps_at_zero = 2007,
+    output_os_workgroup = 2015,
+
+    output_midi_callbacks = 2010,
+    output_host_receives_remote_control_events = 2011,
+    output_remote_control_to_host = 2012,
+    output_host_transport_state = 2013,
+    output_node_component_description = 2014,
+
+    au_voice_io_bypass_voice_processing = 2100,
+    au_voice_io_voice_processing_enable_agc = 2101,
+    au_voice_io_mute_output = 2104,
+    au_voice_io_muted_speech_activity_event_listener = 2106,
+    au_voice_io_other_audio_ducking_configuration = 2108,
+    au_voice_io_voice_processing_quality = 2103,
+
+    au_n_band_eq_number_of_bands = 2200,
+    au_n_band_eq_max_number_of_bands = 2201,
+    au_n_band_eq_biquad_coefficients = 2203,
+
+    metering_mode = 3007,
+    matrix_levels = 3006,
+    matrix_dimensions = 3009,
+    meter_clipping = 3011,
+    input_anchor_time_stamp = 3016,
+
+    reverb_room_type = 10,
+    uses_internal_reverb = 1005,
+    spatialization_algorithm = 3000,
+    spatial_mixer_rendering_flags = 3003,
+    spatial_mixer_source_mode = 3005,
+    spatial_mixer_distance_params = 3010,
+    spatial_mixer_attenuation_curve = 3013,
+    spatial_mixer_output_type = 3100,
+    spatial_mixer_point_source_in_head_mode = 3103,
+    spatial_mixer_enable_head_tracking = 3111,
+    spatial_mixer_personalized_hrtf_mode = 3113,
+    spatial_mixer_any_input_is_using_personalized_hrtf = 3116,
+
+    au_audio_mix_spatial_audio_mix_metadata = 5000,
+    au_audio_mix_enable_spatialization = 5001,
+
+    doppler_shift = 3002,
+    @"3d_mixer_distance_atten" = 3004,
+    reverb_preset = 3012,
+
+    schedule_audio_slice = 3300,
+    schedule_start_time_stamp = 3301,
+    current_play_time = 3302,
+
+    scheduled_file_ids = 3310,
+    scheduled_file_region = 3311,
+    scheduled_file_prime = 3312,
+    scheduled_file_buffer_size_frames = 3313,
+    scheduled_file_number_buffers = 3314,
+
+    music_device_sound_bank_data = 1008,
+    music_device_stream_from_disk = 1011,
+    music_device_sound_bank_fs_ref = 1012,
+    music_device_instrument_name = 1001,
+    music_device_instrument_number = 1004,
     music_device_instrument_count = 1000,
+    music_device_bank_name = 1007,
+    music_device_sound_bank_url = 1100,
+
+    au_midi_synth_enable_preload = 4119,
+
+    au_sampler_load_instrument = 4102,
+    au_sampler_load_audio_files = 4101,
+
+    deferred_renderer_pull_size = 3320,
+    deferred_renderer_extra_latency = 3321,
+    deferred_renderer_wait_frames = 3322,
+
+    au_net_receive_hostname = 3511,
+    au_net_receive_password = 3512,
+
+    au_net_send_port_num = 3513,
+    au_net_send_transmission_format = 3514,
+    au_net_send_transmission_format_index = 3515,
+    au_net_send_service_name = 3516,
+    au_net_send_disconnect = 3517,
+    au_net_send_password = 3518,
 
     src_algorithm = 9,
     midi_control_mapping = 17,
     current_preset = 28,
+
+    music_device_group_output_bus = 1002,
+    music_device_sound_bank_fs_spec = 1003,
+    panner_mode = 3008,
+    speaker_configuration = 3001,
+
+    au_sampler_load_preset_from_bank = 4100,
     _,
 
+    pub const @"3d_mixer_distance_params": @This() = .spatial_mixer_distance_params;
+    pub const @"3d_mixer_attenuation_curve": @This() = .spatial_mixer_attenuation_curve;
+    pub const @"3d_mixer_rendering_flags": @This() = .spatial_mixer_rendering_flags;
+    pub const music_device_uses_internal_reverb: @This() = .uses_internal_reverb;
     pub const parameter_value_name: @This() = .parameter_string_from_value;
     pub const bus_count: @This() = .element_count;
     pub const audio_offline_unit_input_size: @This() = .offline_input_size;
     pub const audio_offline_unit_output_size: @This() = .offline_output_size;
+    pub const au_sampler_bank_and_preset: @This() = .au_sampler_load_preset_from_bank;
 };
 
 pub const AudioUnitScope = enum(u32) {

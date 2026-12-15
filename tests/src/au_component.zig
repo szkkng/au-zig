@@ -22,6 +22,67 @@ comptime {
     abi.assertEqual(c.kAudioUnitType_RemoteInstrument, au.audio_unit_type.remote_instrument);
     abi.assertEqual(c.kAudioUnitType_RemoteMusicEffect, au.audio_unit_type.remote_music_effect);
 
+    abi.assertEqual(c.kAudioUnitManufacturer_Apple, au.audio_unit_manufacturer.apple);
+
+    abi.assertEqual(c.kAudioUnitSubType_GenericOutput, au.audio_unit_sub_type.generic_output);
+    abi.assertEqual(c.kAudioUnitSubType_VoiceProcessingIO, au.audio_unit_sub_type.voice_processing_io);
+    abi.assertEqual(c.kAudioUnitSubType_HALOutput, au.audio_unit_sub_type.hal_output);
+    abi.assertEqual(c.kAudioUnitSubType_DefaultOutput, au.audio_unit_sub_type.default_output);
+    abi.assertEqual(c.kAudioUnitSubType_SystemOutput, au.audio_unit_sub_type.system_output);
+
+    abi.assertEqual(c.kAudioUnitSubType_DLSSynth, au.audio_unit_sub_type.dls_synth);
+    abi.assertEqual(c.kAudioUnitSubType_Sampler, au.audio_unit_sub_type.sampler);
+    abi.assertEqual(c.kAudioUnitSubType_MIDISynth, au.audio_unit_sub_type.midi_synth);
+
+    abi.assertEqual(c.kAudioUnitSubType_AUConverter, au.audio_unit_sub_type.au_converter);
+    abi.assertEqual(c.kAudioUnitSubType_Varispeed, au.audio_unit_sub_type.varispeed);
+    abi.assertEqual(c.kAudioUnitSubType_DeferredRenderer, au.audio_unit_sub_type.deferred_renderer);
+    abi.assertEqual(c.kAudioUnitSubType_Splitter, au.audio_unit_sub_type.splitter);
+    abi.assertEqual(c.kAudioUnitSubType_MultiSplitter, au.audio_unit_sub_type.multi_splitter);
+    abi.assertEqual(c.kAudioUnitSubType_Merger, au.audio_unit_sub_type.merger);
+    abi.assertEqual(c.kAudioUnitSubType_NewTimePitch, au.audio_unit_sub_type.new_time_pitch);
+    abi.assertEqual(c.kAudioUnitSubType_AUiPodTimeOther, au.audio_unit_sub_type.au_ipod_time_other);
+    abi.assertEqual(c.kAudioUnitSubType_RoundTripAAC, au.audio_unit_sub_type.round_trip_aac);
+    abi.assertEqual(c.kAudioUnitSubType_AUAudioMix, au.audio_unit_sub_type.au_audio_mix);
+    abi.assertEqual(c.kAudioUnitSubType_TimePitch, au.audio_unit_sub_type.time_pitch);
+
+    abi.assertEqual(c.kAudioUnitSubType_PeakLimiter, au.audio_unit_sub_type.peak_limiter);
+    abi.assertEqual(c.kAudioUnitSubType_DynamicsProcessor, au.audio_unit_sub_type.dynamics_processor);
+    abi.assertEqual(c.kAudioUnitSubType_LowPassFilter, au.audio_unit_sub_type.low_pass_filter);
+    abi.assertEqual(c.kAudioUnitSubType_HighPassFilter, au.audio_unit_sub_type.high_pass_filter);
+    abi.assertEqual(c.kAudioUnitSubType_BandPassFilter, au.audio_unit_sub_type.band_pass_filter);
+    abi.assertEqual(c.kAudioUnitSubType_HighShelfFilter, au.audio_unit_sub_type.high_shelf_filter);
+    abi.assertEqual(c.kAudioUnitSubType_LowShelfFilter, au.audio_unit_sub_type.low_shelf_filter);
+    abi.assertEqual(c.kAudioUnitSubType_ParametricEQ, au.audio_unit_sub_type.parametric_eq);
+    abi.assertEqual(c.kAudioUnitSubType_Distortion, au.audio_unit_sub_type.distortion);
+    abi.assertEqual(c.kAudioUnitSubType_Delay, au.audio_unit_sub_type.delay);
+    abi.assertEqual(c.kAudioUnitSubType_SampleDelay, au.audio_unit_sub_type.sample_delay);
+    abi.assertEqual(c.kAudioUnitSubType_NBandEQ, au.audio_unit_sub_type.n_band_eq);
+    abi.assertEqual(c.kAudioUnitSubType_Reverb2, au.audio_unit_sub_type.reverb2);
+    abi.assertEqual(c.kAudioUnitSubType_AUSoundIsolation, au.audio_unit_sub_type.au_sound_isolation);
+    abi.assertEqual(c.kAudioUnitSubType_GraphicEQ, au.audio_unit_sub_type.graphic_eq);
+    abi.assertEqual(c.kAudioUnitSubType_MultiBandCompressor, au.audio_unit_sub_type.multi_band_compressor);
+    abi.assertEqual(c.kAudioUnitSubType_MatrixReverb, au.audio_unit_sub_type.matrix_reverb);
+    abi.assertEqual(c.kAudioUnitSubType_Pitch, au.audio_unit_sub_type.pitch);
+    abi.assertEqual(c.kAudioUnitSubType_AUFilter, au.audio_unit_sub_type.au_filter);
+    abi.assertEqual(c.kAudioUnitSubType_NetSend, au.audio_unit_sub_type.net_send);
+    abi.assertEqual(c.kAudioUnitSubType_RogerBeep, au.audio_unit_sub_type.roger_beep);
+
+    abi.assertEqual(c.kAudioUnitSubType_MultiChannelMixer, au.audio_unit_sub_type.multi_channel_mixer);
+    abi.assertEqual(c.kAudioUnitSubType_MatrixMixer, au.audio_unit_sub_type.matrix_mixer);
+    abi.assertEqual(c.kAudioUnitSubType_SpatialMixer, au.audio_unit_sub_type.spatial_mixer);
+    abi.assertEqual(c.kAudioUnitSubType_StereoMixer, au.audio_unit_sub_type.stereo_mixer);
+    abi.assertEqual(c.kAudioUnitSubType_3DMixer, au.audio_unit_sub_type.@"3d_mixer");
+
+    abi.assertEqual(c.kAudioUnitSubType_SphericalHeadPanner, au.audio_unit_sub_type.spherical_head_panner);
+    abi.assertEqual(c.kAudioUnitSubType_VectorPanner, au.audio_unit_sub_type.vector_panner);
+    abi.assertEqual(c.kAudioUnitSubType_SoundFieldPanner, au.audio_unit_sub_type.sound_field_panner);
+    abi.assertEqual(c.kAudioUnitSubType_HRTFPanner, au.audio_unit_sub_type.hrtf_panner);
+
+    abi.assertEqual(c.kAudioUnitSubType_NetReceive, au.audio_unit_sub_type.net_receive);
+    abi.assertEqual(c.kAudioUnitSubType_ScheduledSoundPlayer, au.audio_unit_sub_type.scheduled_sound_player);
+    abi.assertEqual(c.kAudioUnitSubType_AudioFilePlayer, au.audio_unit_sub_type.audio_file_player);
+
     abi.assertCompatible(c.AudioUnitRenderActionFlags, au.AudioUnitRenderActionFlags);
     abi.assertEqual(c.kAudioUnitRenderAction_PreRender, @backingInt(au.AudioUnitRenderActionFlags{ .pre_render = true }));
     abi.assertEqual(c.kAudioUnitRenderAction_PostRender, @backingInt(au.AudioUnitRenderActionFlags{ .post_render = true }));
@@ -115,7 +176,102 @@ comptime {
         .migrate_from_plugin = c.kAudioUnitMigrateProperty_FromPlugin,
         .migrate_old_automation = c.kAudioUnitMigrateProperty_OldAutomation,
 
+        .sample_rate_converter_complexity = c.kAudioUnitProperty_SampleRateConverterComplexity,
+
+        .output_current_device = c.kAudioOutputUnitProperty_CurrentDevice,
+        .output_is_running = c.kAudioOutputUnitProperty_IsRunning,
+        .output_channel_map = c.kAudioOutputUnitProperty_ChannelMap,
+        .output_enable_io = c.kAudioOutputUnitProperty_EnableIO,
+        .output_start_time = c.kAudioOutputUnitProperty_StartTime,
+        .output_set_input_callback = c.kAudioOutputUnitProperty_SetInputCallback,
+        .output_has_io = c.kAudioOutputUnitProperty_HasIO,
+        .output_start_timestamps_at_zero = c.kAudioOutputUnitProperty_StartTimestampsAtZero,
+        .output_os_workgroup = c.kAudioOutputUnitProperty_OSWorkgroup,
+
+        .output_midi_callbacks = c.kAudioOutputUnitProperty_MIDICallbacks,
+        .output_host_receives_remote_control_events = c.kAudioOutputUnitProperty_HostReceivesRemoteControlEvents,
+        .output_remote_control_to_host = c.kAudioOutputUnitProperty_RemoteControlToHost,
+        .output_host_transport_state = c.kAudioOutputUnitProperty_HostTransportState,
+        .output_node_component_description = c.kAudioOutputUnitProperty_NodeComponentDescription,
+
+        .au_voice_io_bypass_voice_processing = c.kAUVoiceIOProperty_BypassVoiceProcessing,
+        .au_voice_io_voice_processing_enable_agc = c.kAUVoiceIOProperty_VoiceProcessingEnableAGC,
+        .au_voice_io_mute_output = c.kAUVoiceIOProperty_MuteOutput,
+        .au_voice_io_muted_speech_activity_event_listener = c.kAUVoiceIOProperty_MutedSpeechActivityEventListener,
+        .au_voice_io_other_audio_ducking_configuration = c.kAUVoiceIOProperty_OtherAudioDuckingConfiguration,
+        .au_voice_io_voice_processing_quality = c.kAUVoiceIOProperty_VoiceProcessingQuality,
+
+        .au_n_band_eq_number_of_bands = c.kAUNBandEQProperty_NumberOfBands,
+        .au_n_band_eq_max_number_of_bands = c.kAUNBandEQProperty_MaxNumberOfBands,
+        .au_n_band_eq_biquad_coefficients = c.kAUNBandEQProperty_BiquadCoefficients,
+
+        .metering_mode = c.kAudioUnitProperty_MeteringMode,
+        .matrix_levels = c.kAudioUnitProperty_MatrixLevels,
+        .matrix_dimensions = c.kAudioUnitProperty_MatrixDimensions,
+        .meter_clipping = c.kAudioUnitProperty_MeterClipping,
+        .input_anchor_time_stamp = c.kAudioUnitProperty_InputAnchorTimeStamp,
+
+        .reverb_room_type = c.kAudioUnitProperty_ReverbRoomType,
+        .uses_internal_reverb = c.kAudioUnitProperty_UsesInternalReverb,
+        .spatialization_algorithm = c.kAudioUnitProperty_SpatializationAlgorithm,
+        .spatial_mixer_rendering_flags = c.kAudioUnitProperty_SpatialMixerRenderingFlags,
+        .spatial_mixer_source_mode = c.kAudioUnitProperty_SpatialMixerSourceMode,
+        .spatial_mixer_distance_params = c.kAudioUnitProperty_SpatialMixerDistanceParams,
+        .spatial_mixer_attenuation_curve = c.kAudioUnitProperty_SpatialMixerAttenuationCurve,
+        .spatial_mixer_output_type = c.kAudioUnitProperty_SpatialMixerOutputType,
+        .spatial_mixer_point_source_in_head_mode = c.kAudioUnitProperty_SpatialMixerPointSourceInHeadMode,
+        .spatial_mixer_enable_head_tracking = c.kAudioUnitProperty_SpatialMixerEnableHeadTracking,
+        .spatial_mixer_personalized_hrtf_mode = c.kAudioUnitProperty_SpatialMixerPersonalizedHRTFMode,
+        .spatial_mixer_any_input_is_using_personalized_hrtf = c.kAudioUnitProperty_SpatialMixerAnyInputIsUsingPersonalizedHRTF,
+
+        .au_audio_mix_spatial_audio_mix_metadata = c.kAUAudioMixProperty_SpatialAudioMixMetadata,
+        .au_audio_mix_enable_spatialization = c.kAUAudioMixProperty_EnableSpatialization,
+
+        .@"3d_mixer_distance_params" = c.kAudioUnitProperty_3DMixerDistanceParams,
+        .@"3d_mixer_attenuation_curve" = c.kAudioUnitProperty_3DMixerAttenuationCurve,
+        .doppler_shift = c.kAudioUnitProperty_DopplerShift,
+        .@"3d_mixer_rendering_flags" = c.kAudioUnitProperty_3DMixerRenderingFlags,
+        .@"3d_mixer_distance_atten" = c.kAudioUnitProperty_3DMixerDistanceAtten,
+        .reverb_preset = c.kAudioUnitProperty_ReverbPreset,
+
+        .schedule_audio_slice = c.kAudioUnitProperty_ScheduleAudioSlice,
+        .schedule_start_time_stamp = c.kAudioUnitProperty_ScheduleStartTimeStamp,
+        .current_play_time = c.kAudioUnitProperty_CurrentPlayTime,
+
+        .scheduled_file_ids = c.kAudioUnitProperty_ScheduledFileIDs,
+        .scheduled_file_region = c.kAudioUnitProperty_ScheduledFileRegion,
+        .scheduled_file_prime = c.kAudioUnitProperty_ScheduledFilePrime,
+        .scheduled_file_buffer_size_frames = c.kAudioUnitProperty_ScheduledFileBufferSizeFrames,
+        .scheduled_file_number_buffers = c.kAudioUnitProperty_ScheduledFileNumberBuffers,
+
+        .music_device_uses_internal_reverb = c.kMusicDeviceProperty_UsesInternalReverb,
+        .music_device_sound_bank_data = c.kMusicDeviceProperty_SoundBankData,
+        .music_device_stream_from_disk = c.kMusicDeviceProperty_StreamFromDisk,
+        .music_device_sound_bank_fs_ref = c.kMusicDeviceProperty_SoundBankFSRef,
+        .music_device_instrument_name = c.kMusicDeviceProperty_InstrumentName,
+        .music_device_instrument_number = c.kMusicDeviceProperty_InstrumentNumber,
         .music_device_instrument_count = c.kMusicDeviceProperty_InstrumentCount,
+        .music_device_bank_name = c.kMusicDeviceProperty_BankName,
+        .music_device_sound_bank_url = c.kMusicDeviceProperty_SoundBankURL,
+
+        .au_midi_synth_enable_preload = c.kAUMIDISynthProperty_EnablePreload,
+
+        .au_sampler_load_instrument = c.kAUSamplerProperty_LoadInstrument,
+        .au_sampler_load_audio_files = c.kAUSamplerProperty_LoadAudioFiles,
+
+        .deferred_renderer_pull_size = c.kAudioUnitProperty_DeferredRendererPullSize,
+        .deferred_renderer_extra_latency = c.kAudioUnitProperty_DeferredRendererExtraLatency,
+        .deferred_renderer_wait_frames = c.kAudioUnitProperty_DeferredRendererWaitFrames,
+
+        .au_net_receive_hostname = c.kAUNetReceiveProperty_Hostname,
+        .au_net_receive_password = c.kAUNetReceiveProperty_Password,
+
+        .au_net_send_port_num = c.kAUNetSendProperty_PortNum,
+        .au_net_send_transmission_format = c.kAUNetSendProperty_TransmissionFormat,
+        .au_net_send_transmission_format_index = c.kAUNetSendProperty_TransmissionFormatIndex,
+        .au_net_send_service_name = c.kAUNetSendProperty_ServiceName,
+        .au_net_send_disconnect = c.kAUNetSendProperty_Disconnect,
+        .au_net_send_password = c.kAUNetSendProperty_Password,
 
         .src_algorithm = c.kAudioUnitProperty_SRCAlgorithm,
         .midi_control_mapping = c.kAudioUnitProperty_MIDIControlMapping,
@@ -124,6 +280,14 @@ comptime {
         .bus_count = c.kAudioUnitProperty_BusCount,
         .audio_offline_unit_input_size = c.kAudioOfflineUnitProperty_InputSize,
         .audio_offline_unit_output_size = c.kAudioOfflineUnitProperty_OutputSize,
+
+        .music_device_group_output_bus = c.kMusicDeviceProperty_GroupOutputBus,
+        .music_device_sound_bank_fs_spec = c.kMusicDeviceProperty_SoundBankFSSpec,
+        .panner_mode = c.kAudioUnitProperty_PannerMode,
+        .speaker_configuration = c.kAudioUnitProperty_SpeakerConfiguration,
+
+        .au_sampler_load_preset_from_bank = c.kAUSamplerProperty_LoadPresetFromBank,
+        .au_sampler_bank_and_preset = c.kAUSamplerProperty_BankAndPreset,
     });
 
     abi.assertEnum(c.AudioUnitScope, au.AudioUnitScope, .{
