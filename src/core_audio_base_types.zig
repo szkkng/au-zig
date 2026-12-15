@@ -57,7 +57,7 @@ pub const AudioFormatID = enum(u32) {
     _,
 };
 
-pub const AudioFormatFlags = bitpack struct(u32) {
+pub const AudioFormatFlags = packed struct(u32) {
     is_float: bool = false,
     is_big_endian: bool = false,
     is_signed_integer: bool = false,
@@ -114,7 +114,7 @@ pub const SMPTETimeType = enum(u32) {
     _,
 };
 
-pub const SMPTETimeFlags = bitpack struct(u32) {
+pub const SMPTETimeFlags = packed struct(u32) {
     valid: bool = false,
     running: bool = false,
     _: u30 = 0,
@@ -134,7 +134,7 @@ pub const SMPTETime = extern struct {
     frames: i16,
 };
 
-pub const AudioTimeStampFlags = bitpack struct(u32) {
+pub const AudioTimeStampFlags = packed struct(u32) {
     sample_time_valid: bool = false,
     host_time_valid: bool = false,
     rate_scalar_valid: bool = false,
@@ -494,7 +494,7 @@ pub const AudioChannelLayoutTag = enum(u32) {
     }
 };
 
-pub const AudioChannelBitmap = bitpack struct(u32) {
+pub const AudioChannelBitmap = packed struct(u32) {
     left: bool = false,
     right: bool = false,
     center: bool = false,
@@ -528,7 +528,7 @@ pub const AudioChannelBitmap = bitpack struct(u32) {
     pub const center_top_middle: @This() = .{ .top_center_surround = true };
 };
 
-pub const AudioChannelFlags = bitpack struct(u32) {
+pub const AudioChannelFlags = packed struct(u32) {
     rectangular_coordinates: bool = false,
     spherical_coordinates: bool = false,
     meters: bool = false,

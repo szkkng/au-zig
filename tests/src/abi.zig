@@ -67,9 +67,7 @@ fn compare(comptime CType: type, comptime ZigType: type, comptime parents: []con
             if (array.len != zig.array.len) incompatible(CType, ZigType);
             compare(array.child, zig.array.child, path);
         },
-        .int => |int| if (CType == c_char) {
-            if (ZigType != u8) incompatible(CType, ZigType);
-        } else if (!std.meta.eql(int, zig.int)) incompatible(CType, ZigType),
+        .int => |int| if (!std.meta.eql(int, zig.int)) incompatible(CType, ZigType),
         .float => |float| if (float.bits != zig.float.bits) incompatible(CType, ZigType),
         .@"opaque" => if ((CType == anyopaque) != (ZigType == anyopaque)) incompatible(CType, ZigType),
         .void => {},

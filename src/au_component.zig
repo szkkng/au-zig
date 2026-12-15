@@ -94,7 +94,7 @@ pub const audio_unit_sub_type = struct {
     pub const audio_file_player = fourCharCode("afpl");
 };
 
-pub const AudioUnitRenderActionFlags = bitpack struct(u32) {
+pub const AudioUnitRenderActionFlags = packed struct(u32) {
     _0: u2 = 0,
     pre_render: bool = false,
     post_render: bool = false,

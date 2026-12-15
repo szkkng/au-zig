@@ -197,7 +197,7 @@ pub const AudioUnitParameterUnit = enum(u32) {
     _,
 };
 
-pub const AudioUnitParameterOptions = bitpack struct(u32) {
+pub const AudioUnitParameterOptions = packed struct(u32) {
     global: bool = false,
     input: bool = false,
     output: bool = false,
@@ -306,7 +306,7 @@ pub const audio_unit_configuration_info = struct {
     pub const available_architectures = "AvailableArchitectures";
 };
 
-pub const AUParameterMIDIMappingFlags = bitpack struct(u32) {
+pub const AUParameterMIDIMappingFlags = packed struct(u32) {
     any_channel_flag: bool = false,
     any_note_flag: bool = false,
     sub_range: bool = false,
@@ -494,7 +494,7 @@ pub const MixerDistanceParams = extern struct {
     max_attenuation: f32,
 };
 
-pub const AUSpatialMixerRenderingFlags = bitpack struct(u32) {
+pub const AUSpatialMixerRenderingFlags = packed struct(u32) {
     inter_aural_delay: bool = false,
     _1: u1 = 0,
     distance_attenuation: bool = false,
@@ -521,7 +521,7 @@ pub const AUSpatialMixerPointSourceInHeadMode = enum(u32) {
     _,
 };
 
-pub const AU3DMixerRenderingFlags = bitpack struct(u32) {
+pub const AU3DMixerRenderingFlags = packed struct(u32) {
     inter_aural_delay: bool = false,
     doppler_shift: bool = false,
     distance_attenuation: bool = false,
@@ -540,7 +540,7 @@ pub const AU3DMixerAttenuationCurve = enum(u32) {
     _,
 };
 
-pub const AUScheduledAudioSliceFlags = bitpack struct(u32) {
+pub const AUScheduledAudioSliceFlags = packed struct(u32) {
     complete: bool = false,
     began_to_render: bool = false,
     began_to_render_late: bool = false,

@@ -4,7 +4,7 @@ const Boolean = @import("mac_types.zig").Boolean;
 const CFStringRef = @import("core_foundation.zig").CFStringRef;
 const CFDictionaryRef = @import("core_foundation.zig").CFDictionaryRef;
 
-pub const AudioComponentFlags = bitpack struct(u32) {
+pub const AudioComponentFlags = packed struct(u32) {
     unsearchable: bool = false,
     sandbox_safe: bool = false,
     is_v3_audio_unit: bool = false,
@@ -13,7 +13,7 @@ pub const AudioComponentFlags = bitpack struct(u32) {
     _: u27 = 0,
 };
 
-pub const AudioComponentInstantiationOptions = bitpack struct(u32) {
+pub const AudioComponentInstantiationOptions = packed struct(u32) {
     load_out_of_process: bool = false,
     load_in_process: bool = false,
     _: u30 = 0,

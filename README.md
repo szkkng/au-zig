@@ -2,7 +2,7 @@
 
 Zig bindings for the [Audio Unit v2](https://developer.apple.com/documentation/audiotoolbox/audio-unit-v2-c-api) audio plugin API.
 
-Requires Zig 0.18.0-dev. Based on macOS SDK 26.5.
+Requires Zig 0.17.x. Based on macOS SDK 26.5.
 
 Not included:
 
@@ -16,7 +16,7 @@ Not included:
 Add au-zig as a dependency:
 
 ```bash
-zig fetch --save git+https://github.com/szkkng/au-zig
+zig fetch --save git+https://github.com/szkkng/au-zig#zig-0.17.x
 ```
 
 Import the `au_zig` module in your `build.zig` and link AudioToolbox:
