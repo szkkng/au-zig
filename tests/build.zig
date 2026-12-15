@@ -8,11 +8,12 @@ pub fn build(b: *std.Build) void {
     const test_step = b.step("test", "Check the Audio Unit ABI for every supported target");
     for (targets) |query| {
         const target = b.resolveTargetQuery(query);
-        const translator: Translator = .init(b.dependency("translate_c", .{}), .{
+        const translator: Translator = .init(b, b.dependency("translate_c", .{}), .{
             .name = "au",
             .c_source_file = header,
             .target = target,
             .optimize = optimize,
+            .char_signedness = null,
         });
         const tests = b.addTest(.{
             .root_module = b.createModule(.{
